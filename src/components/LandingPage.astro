@@ -13,6 +13,20 @@ const t = getTranslations(locale);
 
 const stripEmoji = (text: string) =>
   text.replace(/[\u{1F300}-\u{1FAFF}\u26A1\u25B6\u2B07\u2605\uFE0F]/gu, '').trim();
+
+const BOT_COPY_LABELS: Record<LocaleCode, { copy: string; copied: string }> = {
+  en: { copy: 'Copy bot link', copied: 'Copied t.me/DuStreamGoBot' },
+  es: { copy: 'Copiar enlace del bot', copied: '¡Enlace copiado!' },
+  ja: { copy: 'ボットのリンクをコピー', copied: 'コピーしました！' },
+  fr: { copy: 'Copier le lien du bot', copied: 'Lien copié !' },
+  de: { copy: 'Bot-Link kopieren', copied: 'Link kopiert!' },
+  pt: { copy: 'Copiar link do bot', copied: 'Link copiado!' },
+  ko: { copy: '봇 링크 복사', copied: '복사되었습니다!' },
+  it: { copy: 'Copia link del bot', copied: 'Link copiato!' },
+  ru: { copy: 'Скопировать ссылку на бота', copied: 'Ссылка скопирована!' },
+  ar: { copy: 'نسخ رابط البوت', copied: 'تم نسخ الرابط!' },
+};
+const botCopy = BOT_COPY_LABELS[locale];
 ---
 
 <Layout locale={locale}>
@@ -75,11 +89,20 @@ const stripEmoji = (text: string) =>
           >
             {t.hero.primaryCta}
           </a>
-          <a href="#pricing" class="hero-secondary-link">
-            {t.hero.secondaryCta} ↓
-          </a>
+          <button
+            type="button"
+            class="hero-secondary-link hero-copy-bot"
+            data-copy-bot="https://t.me/DuStreamGoBot"
+            data-copy-text={botCopy.copy}
+            data-copied-text={botCopy.copied}
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span data-copy-bot-label>{botCopy.copy}</span>
+          </button>
         </div>
-        <p class="hero-meta">{t.hero.meta}</p>
       </div>
     </section>
 
@@ -489,7 +512,43 @@ const stripEmoji = (text: string) =>
     </div>
   </footer>
 
+  <div id="copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
+
   <script>
+    const toastEl = document.getElementById('copy-toast');
+    let toastTimer: number | undefined;
+    const showToast = (msg: string) => {
+      if (!toastEl) return;
+      toastEl.textContent = msg;
+      toastEl.classList.add('visible');
+      if (toastTimer) window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => {
+        toastEl.classList.remove('visible');
+      }, 2000);
+    };
+
+    document.querySelectorAll<HTMLButtonElement>('[data-copy-bot]').forEach((btn) => {
+      const label = btn.querySelector<HTMLElement>('[data-copy-bot-label]');
+      const defaultText = btn.dataset.copyText || 'Copy bot link';
+      const copiedText = btn.dataset.copiedText || 'Copied!';
+      btn.addEventListener('click', async () => {
+        const val = btn.dataset.copyBot;
+        if (!val) return;
+        try {
+          await navigator.clipboard.writeText(val);
+          if (label) label.textContent = copiedText;
+          btn.classList.add('copied');
+          showToast(copiedText);
+          setTimeout(() => {
+            if (label) label.textContent = defaultText;
+            btn.classList.remove('copied');
+          }, 1800);
+        } catch {
+          if (label) label.textContent = defaultText;
+        }
+      });
+    });
+
     document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
       const original = btn.textContent?.trim() || 'Copy';
       btn.addEventListener('click', async () => {

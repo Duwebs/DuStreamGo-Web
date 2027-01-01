@@ -21,7 +21,7 @@ export const en: SiteDictionary = {
   hero: {
     badge: '⚡ Telegram File-to-Direct-Stream Bot',
     h1: 'Stream Telegram Files Instantly — No Waiting for Downloads',
-    sub: 'DuStreamGo (@DuStreamGoBot) is a fast Telegram file to direct stream link bot that turns supported Telegram videos, audio, PDFs, and archives into clean, short HTTPS links for Chrome, Safari, Android, iOS, and VLC.',
+    sub: 'Turn Telegram videos, audio, PDFs, and archives into instant, seekable HTTPS stream links for Chrome, Safari, Android, iOS, and VLC.',
     primaryCta: 'Open @DuStreamGoBot',
     secondaryCta: 'View Plans',
     meta: 'Zero disk storage • HTTP Range (206) seeking • Up to 2048 MB per file on Pro',
