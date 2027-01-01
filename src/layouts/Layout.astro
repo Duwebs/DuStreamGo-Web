@@ -1,0 +1,105 @@
+---
+import '../styles/global.css';
+import { FAQ_ITEMS } from '../data/faq';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalUrl?: string;
+}
+
+const {
+  title = 'DuStreamGo — Telegram File to Direct Stream Link Bot (@DuStreamGoBot)',
+  description = 'Convert Telegram videos, audio, PDFs, and files into instant direct streaming links. Watch Telegram videos without downloading in Chrome, Safari, VLC, or MX Player.',
+  canonicalUrl = 'https://dustreamgo.vercel.app/',
+} = Astro.props;
+
+const ogImage = 'https://dustreamgo.vercel.app/favicon.svg';
+
+const softwareSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'DuStreamGo — File to Stream',
+  alternateName: '@DuStreamGoBot',
+  url: 'https://dustreamgo.vercel.app',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web, Android, iOS, Windows, macOS',
+  description,
+  offers: [
+    {
+      '@type': 'Offer',
+      name: 'Free Tier',
+      price: '0',
+      priceCurrency: 'USD',
+      description: '150 MB max file size, 6-hour link expiry, 1 active concurrent stream slot.',
+    },
+    {
+      '@type': 'Offer',
+      name: 'Pro Monthly (250 Telegram Stars)',
+      price: '250',
+      priceCurrency: 'XTR',
+      description: 'Unlimited links, up to 2048 MB per file, 7-day link expiry, 3 concurrent stream slots.',
+    },
+    {
+      '@type': 'Offer',
+      name: 'Top-Up Pack (50 Telegram Stars)',
+      price: '50',
+      priceCurrency: 'XTR',
+      description: 'Instant +15 stream credits without changing your billing cycle.',
+    },
+  ],
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQ_ITEMS.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={ogImage} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Fonts: Barlow Condensed + Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data: SoftwareApplication + FAQPage -->
+    <script type="application/ld+json" set:html={JSON.stringify(softwareSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

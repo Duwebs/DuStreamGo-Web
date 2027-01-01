@@ -1,0 +1,257 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { FAQ_ITEMS } from '../data/faq';
+---
+
+<Layout>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark" aria-hidden="true">▶</span>
+        <span class="font-display">DuStreamGo</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Plans</a>
+        <a href="#guide">VLC Guide</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="https://t.me/DuStreamGoBot" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+        Open @DuStreamGoBot
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">⚡ Telegram File-to-Direct-Stream Bot</span>
+          <h1>Stream Telegram Files Instantly — No Waiting for Downloads</h1>
+          <p class="hero-sub">
+            <strong>DuStreamGo</strong> (@DuStreamGoBot) is a fast Telegram file to direct stream link bot that turns supported Telegram videos, audio, PDFs, and archives into clean, short HTTPS links for Chrome, Safari, Android, iOS, and VLC.
+          </p>
+          <div class="hero-ctas">
+            <a href="https://t.me/DuStreamGoBot" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Open @DuStreamGoBot
+            </a>
+            <a href="#pricing" class="btn btn-secondary">View Plans</a>
+          </div>
+          <p class="hero-meta">
+            Zero disk storage • HTTP Range (206) seeking • Up to 2048 MB per file on Pro
+          </p>
+        </div>
+
+        <div class="phone-frame" aria-label="DuStreamGo 3-step bot preview">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="chat-header">
+              <strong>@DuStreamGoBot</strong>
+              <span style="color: #34d399;">online</span>
+            </div>
+            <div class="chat-bubble user">
+              <strong>forwarded_lecture_1080p.mp4</strong>
+              <div style="color: #a1a1aa; font-size: 0.72rem;">184.5 MB • Video</div>
+            </div>
+            <div class="chat-bubble">
+              <strong>⚡ DuStreamGo Link Ready</strong>
+              <div style="color: #a1a1aa; font-size: 0.72rem;">Expires in 7d • Smooth seeking</div>
+              <span class="mock-url">https://dustreamgo.../s/Ab3Kp9xQ</span>
+              <div class="mock-actions">
+                <span class="mock-btn primary">▶ Stream</span>
+                <span class="mock-btn">⬇ Download</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>How to Convert Any Telegram File to a Stream Link</h2>
+          <p>No commands to memorize. Forward your media and start watching in seconds.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <span class="step-num">1</span>
+            <h3>Forward Any File</h3>
+            <p>Send or forward a video, audio track, PDF, image, or ZIP archive directly to @DuStreamGoBot in Telegram.</p>
+          </article>
+          <article class="card">
+            <span class="step-num">2</span>
+            <h3>Get a Clean Short Link</h3>
+            <p>Receive an encrypted, short streaming URL immediately along with your remaining quota and link expiry time.</p>
+          </article>
+          <article class="card">
+            <span class="step-num">3</span>
+            <h3>Instant Stream &amp; Seek</h3>
+            <p>Watch Telegram videos without downloading in your browser, or open the link in VLC or MX Player with smooth seeking.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Why Creators &amp; Viewers Choose DuStreamGo</h2>
+          <p>Engineered as a dedicated Telegram video streaming bot for speed, privacy, and reliability.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Zero-Wait HTTP Range Seeking</h3>
+            <p>Full 206 Partial Content support lets you jump to any timestamp immediately without buffering the entire file first.</p>
+          </article>
+          <article class="card">
+            <h3>Clean Short Branded Links</h3>
+            <p>Compact HMAC-signed URLs replace messy, oversized tokens so links copy cleanly into external media players.</p>
+          </article>
+          <article class="card">
+            <h3>Multi-Device &amp; VLC Ready</h3>
+            <p>Works seamlessly across Android, iOS, Windows, macOS, and smart TVs via standard browsers, VLC, or MX Player.</p>
+          </article>
+          <article class="card">
+            <h3>Ephemeral Privacy Controls</h3>
+            <p>Files are proxied without permanent disk writes, links auto-expire after their TTL, and /myfiles lets you /revoke anytime.</p>
+          </article>
+          <article class="card">
+            <h3>Smart Media Buttons</h3>
+            <p>Streamable videos, audio, PDFs, and images show both Stream and Download buttons, while ZIP archives stay clean with Download only.</p>
+          </article>
+          <article class="card">
+            <h3>Referrals &amp; Promo Codes</h3>
+            <p>Earn monthly bonus credits via /referral when invited friends stream or upgrade, or claim /redeem promo codes instantly.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing & Plans -->
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Simple Plans Powered by Telegram Stars</h2>
+          <p>Start free and upgrade inside @DuStreamGoBot whenever you need larger files or longer link expiry.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card pricing-card">
+            <div>
+              <h3>Free Tier</h3>
+              <div class="price-tag">0 Stars <span>/ starter credits</span></div>
+              <p>Ideal for testing short clips, documents, and quick previews.</p>
+              <ul class="feature-list">
+                <li>Up to 150 MB max file size</li>
+                <li>6-hour link expiry (TTL)</li>
+                <li>1 active concurrent stream slot</li>
+                <li>Standard streaming queue</li>
+              </ul>
+            </div>
+            <a href="https://t.me/DuStreamGoBot" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              Try Free in Telegram
+            </a>
+          </article>
+
+          <article class="card pricing-card featured">
+            <div>
+              <span class="badge" style="margin-bottom: 0.6rem;">★ Best Value</span>
+              <h3>Pro Monthly</h3>
+              <div class="price-tag">250 Stars <span>/ 30 days</span></div>
+              <p>Built for heavy viewers, large 1080p/4K videos, and multi-device streaming.</p>
+              <ul class="feature-list">
+                <li>Unlimited link generations</li>
+                <li>Up to 2048 MB max file size</li>
+                <li>7-day link expiry (TTL)</li>
+                <li>3 active concurrent stream slots</li>
+                <li>Priority queue &amp; smooth seeking</li>
+              </ul>
+            </div>
+            <a href="https://t.me/DuStreamGoBot" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Get Pro in @DuStreamGoBot
+            </a>
+          </article>
+
+          <article class="card pricing-card">
+            <div>
+              <h3>Top-Up Pack</h3>
+              <div class="price-tag">50 Stars <span>/ one-time</span></div>
+              <p>Instant extra quota without changing your current billing cycle.</p>
+              <ul class="feature-list">
+                <li>+15 instant stream credits</li>
+                <li>Works within active plan file-size &amp; TTL rules</li>
+                <li>Never expires before use</li>
+                <li>Instant activation via Stars</li>
+              </ul>
+            </div>
+            <a href="https://t.me/DuStreamGoBot" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              Unlock 15 Credits
+            </a>
+          </article>
+        </div>
+        <p class="pricing-note">
+          All payments use native Telegram Stars (XTR) directly inside @DuStreamGoBot. Need billing help? Use /paysupport in the bot.
+        </p>
+      </div>
+    </section>
+
+    <!-- Use Cases & Getting Started Guide -->
+    <section id="guide" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Practical Use Cases &amp; Quick VLC Setup</h2>
+          <p>Save gigabytes of phone storage while keeping instant access to your Telegram media.</p>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Watch Long Lectures &amp; Tutorials Anywhere</h3>
+            <p>
+              Instead of waiting for a 1.5 GB study video to download inside Telegram, forward it to @DuStreamGoBot and open the Stream link in your browser. Jump between chapters smoothly and close the tab when finished without cluttering your device storage.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Stream Telegram Files in VLC or MX Player</h3>
+            <p>
+              If a video uses MKV or HEVC codecs that your mobile browser cannot decode, tap and hold the <strong>Stream</strong> button in Telegram to copy the link. Open VLC or MX Player, select <strong>Network Stream</strong>, paste the URL, and enjoy hardware-accelerated playback with subtitles.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Frequently Asked Questions</h2>
+          <p>Everything you need to know about @DuStreamGoBot, link expiry, and Telegram Stars.</p>
+        </div>
+        <div class="faq-list">
+          {FAQ_ITEMS.map((item) => (
+            <details class="faq-item">
+              <summary>{item.question}</summary>
+              <p>{item.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>DuStreamGo</strong> — Built under Duwebs
+      </div>
+      <div class="footer-links">
+        <a href="https://t.me/DuStreamGoBot" target="_blank" rel="noopener noreferrer">@DuStreamGoBot</a>
+        <a href="https://duhook.vercel.app" target="_blank" rel="noopener noreferrer">duhook.vercel.app</a>
+        <a href="mailto:duwebshq@gmail.com">duwebshq@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</Layout>
