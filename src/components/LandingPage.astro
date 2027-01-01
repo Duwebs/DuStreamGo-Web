@@ -80,20 +80,22 @@ const stripEmoji = (text: string) =>
           <p class="hero-meta mono">{t.hero.meta}</p>
         </div>
 
-        <!-- Stream Inspector Visual (Vercel/Railway style) -->
+        <!-- Architectural Nested Inspector Card (CompileFuture-inspired clarity) -->
         <div class="inspector" aria-label="DuStreamGo stream proxy inspector">
-          <div class="inspector-bar">
-            <span class="mono">GET /s/Ab3Kp9xQ2mR8</span>
+          <div class="inspector-top">
+            <span class="inspector-pill">HTTP 206 PROXY</span>
             <span class="inspector-status">
               <span class="status-dot" aria-hidden="true"></span>
-              206 Partial Content
+              {t.hero.mockStatus}
             </span>
           </div>
-          <div class="inspector-body">
-            <div class="inspector-row">
-              <span class="inspector-label">Bot</span>
-              <span class="inspector-val">@DuStreamGoBot · {t.hero.mockStatus}</span>
-            </div>
+
+          <div class="inspector-hero-stat">2,048 MB</div>
+          <div class="inspector-hero-sub">Zero-disk streaming · Instant seek</div>
+          <hr class="dotted-rule" />
+
+          <div class="inspector-inner">
+            <span class="inspector-inner-tag">STREAM INSPECTOR</span>
             <div class="inspector-row">
               <span class="inspector-label">Source</span>
               <span class="inspector-val">lecture_1080p.mp4 ({t.hero.mockFileMeta})</span>
@@ -120,6 +122,13 @@ const stripEmoji = (text: string) =>
               </a>
             </div>
           </div>
+
+          <a href="https://t.me/DuStreamGoBot" target="_blank" rel="noopener noreferrer" class="inspector-bar-action">
+            <span class="inspector-logo-tile">
+              <img src="/logo.png" alt="" width="36" height="36" style="display: block;" />
+            </span>
+            <span style="font-weight: 500; font-size: 0.9rem;">{t.hero.primaryCta}</span>
+          </a>
         </div>
       </div>
     </section>
@@ -299,6 +308,40 @@ const stripEmoji = (text: string) =>
               <p>{item.answer}</p>
             </details>
           ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Showcase CTA Card (Bespoke Media Tile Cluster) -->
+    <section class="section" style="border-top: none; padding-top: 1rem;">
+      <div class="container">
+        <div class="showcase-card">
+          <div class="showcase-content">
+            <span class="showcase-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              @DuStreamGoBot
+            </span>
+            <h2>
+              Stream Telegram media <span class="serif-italic">without the wait</span>
+            </h2>
+            <p>{t.pricing.sub}</p>
+            <a
+              href="https://t.me/DuStreamGoBot"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="showcase-cta"
+            >
+              {t.hero.primaryCta}
+            </a>
+          </div>
+          <div class="tile-cluster" aria-hidden="true">
+            <div class="media-tile tile-dark">
+              <img src="/logo.png" alt="" width="44" height="44" style="border-radius: 8px;" />
+            </div>
+            <div class="media-tile tile-amber">MP4</div>
+            <div class="media-tile tile-blue">206</div>
+            <div class="media-tile tile-white">VLC</div>
+          </div>
         </div>
       </div>
     </section>
