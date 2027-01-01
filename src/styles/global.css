@@ -249,7 +249,7 @@ summary:focus-visible {
 
 /* Resend-style Calm Centered Hero with Subtle Emerald Atmosphere */
 .hero {
-  padding: 1.25rem 0 3rem;
+  padding: 0.9rem 0 1.35rem;
   background: radial-gradient(ellipse 90% 58% at 50% -8%, rgba(16, 185, 129, 0.14), rgba(16, 185, 129, 0.03) 50%, transparent 78%);
 }
 
@@ -263,7 +263,7 @@ summary:focus-visible {
 }
 
 .hero-visual {
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -271,8 +271,8 @@ summary:focus-visible {
 
 .hero-prism-stage {
   position: relative;
-  width: 196px;
-  height: 196px;
+  width: 116px;
+  height: 116px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -284,7 +284,7 @@ summary:focus-visible {
   inset: 4%;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(16, 185, 129, 0.24) 0%, rgba(16, 185, 129, 0.06) 52%, transparent 76%);
-  filter: blur(20px);
+  filter: blur(16px);
   pointer-events: none;
   animation: prism-aura 5.5s ease-in-out infinite;
 }
@@ -295,8 +295,8 @@ summary:focus-visible {
   object-fit: contain;
   display: block;
   mix-blend-mode: lighten;
-  -webkit-mask-image: radial-gradient(circle, #000 68%, transparent 98%);
-  mask-image: radial-gradient(circle, #000 68%, transparent 98%);
+  -webkit-mask-image: radial-gradient(circle, #000 54%, transparent 92%);
+  mask-image: radial-gradient(circle, #000 54%, transparent 92%);
   animation: prism-levitate 6.5s ease-in-out infinite;
   will-change: transform;
 }
@@ -333,90 +333,66 @@ summary:focus-visible {
 .hero-centered h1 {
   font-family: 'Newsreader', Georgia, serif;
   font-weight: 400;
-  font-size: clamp(2.1rem, 6.8vw, 4.25rem);
-  line-height: 1.04;
+  font-size: clamp(1.95rem, 6.2vw, 3.95rem);
+  line-height: 1.0;
   letter-spacing: -0.025em;
   background: linear-gradient(180deg, #fcfdff 35%, #b4b8c2 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  margin-bottom: 1rem;
+  max-width: 17ch;
+  margin: 0 auto 0.75rem;
   overflow-wrap: break-word;
 }
 
 .hero-centered .hero-sub {
   color: var(--charcoal);
-  font-size: 0.96rem;
-  line-height: 1.62;
-  max-width: 46ch;
-  margin: 0 auto 1.65rem;
+  font-size: 0.93rem;
+  line-height: 1.52;
+  max-width: 40ch;
+  margin: 0 auto 1.2rem;
 }
 
 .hero-ctas-centered {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.85rem;
+  justify-content: center;
+  gap: 0.65rem;
   width: 100%;
-  max-width: 360px;
 }
 
-.btn-hero-glass {
-  width: 100%;
-  min-height: 46px;
-  border-radius: var(--r-full);
-  background: linear-gradient(180deg, rgba(16, 185, 129, 0.16), rgba(16, 185, 129, 0.05));
-  border: 1px solid rgba(16, 185, 129, 0.36);
-  box-shadow: inset 0 1px 0 rgba(110, 231, 183, 0.18);
-  color: var(--ink);
-  font-size: 15px;
-  font-weight: 500;
-  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
-}
-
-.btn-hero-glass:hover {
-  background: rgba(16, 185, 129, 0.2);
-  border-color: rgba(16, 185, 129, 0.56);
-  transform: translateY(-1px);
-}
-
-.hero-secondary-link {
-  color: var(--mute);
+.hero-ctas-centered .btn {
+  min-height: 42px;
+  padding: 8px 16px;
   font-size: 14px;
-  font-weight: 500;
-  padding: 6px 12px;
-  transition: color 0.15s ease;
-}
-
-.hero-secondary-link:hover {
-  color: var(--ink);
 }
 
 @media (min-width: 768px) {
   .hero {
-    padding: 2.75rem 0 4rem;
+    padding: 1.75rem 0 2.25rem;
   }
   .hero-prism-stage {
-    width: 232px;
-    height: 232px;
+    width: 148px;
+    height: 148px;
   }
   .hero-ctas-centered {
-    flex-direction: row;
-    justify-content: center;
-    max-width: none;
-    gap: 1.25rem;
+    gap: 0.85rem;
   }
-  .btn-hero-glass {
-    width: auto;
-    padding: 0 28px;
+  .hero-ctas-centered .btn {
+    min-height: 44px;
+    padding: 10px 22px;
   }
 }
 
 .hero-meta {
   color: var(--ash);
-  font-size: 12px;
-  line-height: 1.6;
-  margin: 0;
+  font-family: 'Geist Mono', monospace;
+  font-size: 11.5px;
+  line-height: 1.5;
+  max-width: 46ch;
+  margin: 0.9rem auto 0;
 }
 
 /* Code-Window / Stream Inspector (#06060a deep + subtle emerald aura) */
