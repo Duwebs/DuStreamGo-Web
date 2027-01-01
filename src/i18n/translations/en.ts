@@ -20,8 +20,8 @@ export const en: SiteDictionary = {
   },
   hero: {
     badge: '⚡ Telegram File-to-Direct-Stream Bot',
-    h1: 'Stream Telegram Files Instantly — No Waiting for Downloads',
-    sub: 'Turn Telegram videos, audio, PDFs, and archives into instant, seekable HTTPS stream links for Chrome, Safari, Android, iOS, and VLC.',
+    h1: 'Stream Telegram Files Instantly',
+    sub: 'Turn Telegram videos, audio, and archives into instant HTTPS stream links with zero-disk 206 seeking via @DuStreamGoBot.',
     primaryCta: 'Open @DuStreamGoBot',
     secondaryCta: 'View Plans',
     meta: 'Zero disk storage • HTTP Range (206) seeking • Up to 2048 MB per file on Pro',
@@ -132,7 +132,7 @@ export const en: SiteDictionary = {
     cards: [
       {
         title: 'Watch Long Lectures & Tutorials Anywhere',
-        body: 'Instead of waiting for a 1.5 GB study video to download inside Telegram, forward it to @DuStreamGoBot and open the Stream link in your browser. Jump between chapters smoothly and close the tab when finished without cluttering your device storage.',
+        body: 'Skip waiting for a 1.5 GB study video to download inside Telegram. Forward it to @DuStreamGoBot and open the Stream link in your browser. Jump between chapters smoothly and close the tab when finished without cluttering your device storage.',
       },
       {
         title: 'Stream Telegram Files in VLC or MX Player',
