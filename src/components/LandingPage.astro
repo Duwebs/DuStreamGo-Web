@@ -47,7 +47,7 @@ const stripEmoji = (text: string) =>
           href="https://t.me/DuStreamGoBot"
           target="_blank"
           rel="noopener noreferrer"
-          class="btn btn-primary btn-sm"
+          class="btn btn-secondary btn-sm"
         >
           {t.nav.cta}
         </a>
@@ -56,31 +56,40 @@ const stripEmoji = (text: string) =>
   </header>
 
   <main>
-    <!-- Hero Section -->
+    <!-- Resend-style Calm Centered Hero -->
     <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="status-line">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>{stripEmoji(t.hero.badge)}</span>
-          </div>
-          <h1>{t.hero.h1}</h1>
-          <p class="hero-sub">{t.hero.sub}</p>
-          <div class="hero-ctas">
-            <a
-              href="https://t.me/DuStreamGoBot"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-primary"
-            >
-              {t.hero.primaryCta}
-            </a>
-            <a href="#pricing" class="btn btn-secondary">{t.hero.secondaryCta}</a>
-          </div>
-          <p class="hero-meta mono">{t.hero.meta}</p>
+      <div class="container hero-centered">
+        <div class="hero-visual">
+          <img
+            src="/hero-object.png"
+            alt="DuStreamGo 3D stream prism"
+            width="240"
+            height="240"
+            class="hero-object-img"
+            loading="eager"
+          />
         </div>
+        <h1>{t.hero.h1}</h1>
+        <p class="hero-sub">{t.hero.sub}</p>
+        <div class="hero-ctas-centered">
+          <a
+            href="https://t.me/DuStreamGoBot"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-hero-glass"
+          >
+            {t.hero.primaryCta}
+          </a>
+          <a href="#pricing" class="hero-secondary-link">
+            {t.hero.secondaryCta} ↓
+          </a>
+        </div>
+      </div>
+    </section>
 
-        <!-- Architectural Nested Inspector Card (CompileFuture-inspired clarity) -->
+    <!-- Stream Inspector Preview (Dedicated Band Below Hero) -->
+    <section class="section" style="border-top: none; padding-top: 0;">
+      <div class="container" style="max-width: 720px;">
         <div class="inspector" aria-label="DuStreamGo stream proxy inspector">
           <div class="inspector-top">
             <span class="inspector-pill">HTTP 206 PROXY</span>

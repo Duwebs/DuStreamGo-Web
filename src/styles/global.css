@@ -110,6 +110,18 @@ summary:focus-visible {
   padding: 0 1rem;
 }
 
+/* Prevent CSS Grid / Flex children from ever overflowing 100vw on mobile */
+.hero-grid > *,
+.hairline-grid-3 > *,
+.bento-grid > *,
+.pricing-grid > *,
+.grid-2 > *,
+.waveform-card > *,
+.inspector-inner > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
 /* Header (nav-bar 64px on #000000) */
 .site-header {
   position: sticky;
@@ -235,65 +247,105 @@ summary:focus-visible {
   border-color: rgba(255, 255, 255, 0.26);
 }
 
-/* Hero Stripe with Top Atmospheric Glow */
+/* Resend-style Calm Centered Hero */
 .hero {
-  padding: 3.5rem 0 4rem;
-  background: radial-gradient(ellipse 65% 45% at 50% 0%, var(--accent-green-glow), transparent 70%);
+  padding: 2rem 0 3.5rem;
+  background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(255, 255, 255, 0.04), transparent 70%);
 }
 
-.hero-grid {
-  display: grid;
-  gap: 2.5rem;
+.hero-centered {
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto;
 }
 
-.status-line {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 4px 10px;
-  border-radius: var(--r-full);
-  background: var(--surface-elevated);
-  border: 1px solid var(--hairline);
-  font-family: 'Inter', sans-serif;
-  font-size: 12px;
-  color: var(--body);
-  margin-bottom: 1.25rem;
+.hero-visual {
+  margin-bottom: 1.5rem;
 }
 
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: var(--r-full);
-  background: var(--accent-green);
-  flex-shrink: 0;
+.hero-object-img {
+  width: 196px;
+  height: 196px;
+  object-fit: contain;
+  display: block;
+  mix-blend-mode: lighten;
 }
 
-/* Resend Hero Editorial Serif (Domaine Display substitute: Newsreader 400) */
-.hero h1 {
+.hero-centered h1 {
   font-family: 'Newsreader', Georgia, serif;
   font-weight: 400;
-  font-size: clamp(2.4rem, 5.5vw, 4.35rem);
+  font-size: clamp(2.15rem, 7.5vw, 4.5rem);
   line-height: 1.02;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   color: var(--ink);
-  margin-bottom: 1.15rem;
+  margin-bottom: 1.1rem;
+  overflow-wrap: break-word;
 }
 
-.hero-sub {
+.hero-centered .hero-sub {
   color: var(--charcoal);
-  font-size: 1rem;
-  line-height: 1.55;
-  letter-spacing: -0.015em;
-  max-width: 52ch;
-  margin: 0 0 1.65rem;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  max-width: 46ch;
+  margin: 0 auto 1.75rem;
 }
 
-.hero-ctas {
+.hero-ctas-centered {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-bottom: 1.25rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  max-width: 360px;
+}
+
+.btn-hero-glass {
+  width: 100%;
+  min-height: 46px;
+  border-radius: var(--r-full);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  border: 1px solid var(--hairline-strong);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-hero-glass:hover {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.hero-secondary-link {
+  color: var(--mute);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 6px 12px;
+  transition: color 0.15s ease;
+}
+
+.hero-secondary-link:hover {
+  color: var(--ink);
+}
+
+@media (min-width: 768px) {
+  .hero-object-img {
+    width: 240px;
+    height: 240px;
+  }
+  .hero-ctas-centered {
+    flex-direction: row;
+    justify-content: center;
+    max-width: none;
+    gap: 1.25rem;
+  }
+  .btn-hero-glass {
+    width: auto;
+    padding: 0 28px;
+  }
 }
 
 .hero-meta {
@@ -1023,10 +1075,14 @@ summary:focus-visible {
 
 @media (max-width: 479px) {
   .hero-ctas {
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
   }
   .hero-ctas .btn {
     width: 100%;
+    padding: 8px 10px;
+    font-size: 13px;
   }
 }
 
