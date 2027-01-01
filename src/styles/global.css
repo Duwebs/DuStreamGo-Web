@@ -1049,28 +1049,25 @@ summary:focus-visible {
 }
 
 .pricing-card--free {
-  border-color: rgba(96, 165, 250, 0.26);
+  border-color: rgba(255, 255, 255, 0.16);
   background:
-    radial-gradient(circle at 88% 8%, rgba(56, 189, 248, 0.26), transparent 52%),
-    radial-gradient(circle at 10% 0%, rgba(59, 130, 246, 0.24), transparent 55%),
-    linear-gradient(180deg, #0d1322 0%, #090c12 100%);
+    linear-gradient(180deg, rgba(5, 5, 5, 0.45) 0%, rgba(5, 5, 5, 0.78) 100%),
+    url('/plan-free.webp') center / cover no-repeat;
 }
 
 .pricing-card--pro,
 .pricing-card.featured {
-  border-color: rgba(16, 185, 129, 0.42);
+  border-color: rgba(255, 255, 255, 0.24);
   background:
-    radial-gradient(circle at 86% 8%, rgba(16, 185, 129, 0.32), transparent 50%),
-    radial-gradient(circle at 14% 12%, rgba(245, 158, 11, 0.24), transparent 54%),
-    linear-gradient(180deg, #0d1915 0%, #090d0b 100%);
+    linear-gradient(180deg, rgba(5, 5, 5, 0.42) 0%, rgba(5, 5, 5, 0.76) 100%),
+    url('/plan-pro.webp') center / cover no-repeat;
 }
 
 .pricing-card--topup {
-  border-color: rgba(167, 139, 250, 0.28);
+  border-color: rgba(255, 255, 255, 0.16);
   background:
-    radial-gradient(circle at 88% 10%, rgba(249, 115, 22, 0.26), transparent 52%),
-    radial-gradient(circle at 12% 4%, rgba(139, 92, 246, 0.28), transparent 56%),
-    linear-gradient(180deg, #161020 0%, #0b0a10 100%);
+    linear-gradient(180deg, rgba(5, 5, 5, 0.48) 0%, rgba(5, 5, 5, 0.8) 100%),
+    url('/plan-topup.webp') center / cover no-repeat;
 }
 
 .plan-tag {
@@ -1078,11 +1075,11 @@ summary:focus-visible {
   align-items: center;
   padding: 3px 10px;
   border-radius: var(--r-full);
-  background: rgba(16, 185, 129, 0.14);
-  border: 1px solid rgba(16, 185, 129, 0.35);
+  background: rgba(5, 5, 5, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   font-family: 'Geist Mono', monospace;
   font-size: 11px;
-  color: #34d399;
+  color: var(--ink);
   margin-bottom: 0.65rem;
 }
 
@@ -1172,7 +1169,7 @@ summary:focus-visible {
 
 .feature-list li::before {
   content: "✓";
-  color: #10b981;
+  color: rgba(255, 255, 255, 0.72);
   font-family: 'Geist Mono', monospace;
   font-weight: 600;
   flex-shrink: 0;
