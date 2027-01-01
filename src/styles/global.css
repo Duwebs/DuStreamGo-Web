@@ -249,8 +249,8 @@ summary:focus-visible {
 
 /* Resend-style Calm Centered Hero with Subtle Emerald Atmosphere */
 .hero {
-  padding: 1.5rem 0 3rem;
-  background: radial-gradient(ellipse 80% 52% at 50% 0%, rgba(16, 185, 129, 0.13), rgba(16, 185, 129, 0.035) 48%, transparent 76%);
+  padding: 1.25rem 0 3rem;
+  background: radial-gradient(ellipse 90% 58% at 50% -8%, rgba(16, 185, 129, 0.14), rgba(16, 185, 129, 0.03) 50%, transparent 78%);
 }
 
 .hero-centered {
@@ -263,7 +263,7 @@ summary:focus-visible {
 }
 
 .hero-visual {
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.75rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -271,8 +271,8 @@ summary:focus-visible {
 
 .hero-prism-stage {
   position: relative;
-  width: 236px;
-  height: 236px;
+  width: 196px;
+  height: 196px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -281,10 +281,10 @@ summary:focus-visible {
 
 .hero-prism-aura {
   position: absolute;
-  inset: 8%;
+  inset: 4%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.22) 0%, rgba(16, 185, 129, 0.05) 52%, transparent 76%);
-  filter: blur(18px);
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.24) 0%, rgba(16, 185, 129, 0.06) 52%, transparent 76%);
+  filter: blur(20px);
   pointer-events: none;
   animation: prism-aura 5.5s ease-in-out infinite;
 }
@@ -295,8 +295,8 @@ summary:focus-visible {
   object-fit: contain;
   display: block;
   mix-blend-mode: lighten;
-  -webkit-mask-image: radial-gradient(circle, #000 58%, transparent 94%);
-  mask-image: radial-gradient(circle, #000 58%, transparent 94%);
+  -webkit-mask-image: radial-gradient(circle, #000 68%, transparent 98%);
+  mask-image: radial-gradient(circle, #000 68%, transparent 98%);
   animation: prism-levitate 6.5s ease-in-out infinite;
   will-change: transform;
 }
@@ -365,8 +365,9 @@ summary:focus-visible {
   width: 100%;
   min-height: 46px;
   border-radius: var(--r-full);
-  background: linear-gradient(180deg, rgba(16, 185, 129, 0.14), rgba(16, 185, 129, 0.04));
-  border: 1px solid rgba(16, 185, 129, 0.34);
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.16), rgba(16, 185, 129, 0.05));
+  border: 1px solid rgba(16, 185, 129, 0.36);
+  box-shadow: inset 0 1px 0 rgba(110, 231, 183, 0.18);
   color: var(--ink);
   font-size: 15px;
   font-weight: 500;
@@ -396,8 +397,8 @@ summary:focus-visible {
     padding: 2.75rem 0 4rem;
   }
   .hero-prism-stage {
-    width: 272px;
-    height: 272px;
+    width: 232px;
+    height: 232px;
   }
   .hero-ctas-centered {
     flex-direction: row;
