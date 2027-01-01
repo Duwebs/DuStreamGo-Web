@@ -10,17 +10,17 @@
   --ash: #888e90;
   --stone: #464a4d;
 
-  --canvas: #000000;
-  --surface-deep: #06060a;
-  --surface-card: #0a0a0c;
-  --surface-elevated: #101012;
+  --canvas: #050505;
+  --surface-deep: #0d0f0e;
+  --surface-card: #0d0f0e;
+  --surface-elevated: #141716;
 
-  --hairline: rgba(255, 255, 255, 0.06);
+  --hairline: rgba(255, 255, 255, 0.08);
   --hairline-strong: rgba(255, 255, 255, 0.14);
-  --divider-soft: rgba(255, 255, 255, 0.04);
+  --divider-soft: rgba(255, 255, 255, 0.05);
 
-  --accent-green: #11ff99;
-  --accent-green-glow: rgba(34, 255, 153, 0.16);
+  --accent-green: #10b981;
+  --accent-green-glow: rgba(16, 185, 129, 0.12);
   --accent-blue-glow: rgba(0, 117, 255, 0.22);
   --accent-orange-glow: rgba(255, 89, 0, 0.14);
 
@@ -127,7 +127,7 @@ summary:focus-visible {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(0, 0, 0, 0.85);
+  background: rgba(5, 5, 5, 0.85);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--hairline);
 }
@@ -247,10 +247,10 @@ summary:focus-visible {
   border-color: rgba(255, 255, 255, 0.26);
 }
 
-/* Resend-style Calm Centered Hero with Subtle Emerald Atmosphere */
+/* Resend-style Monochrome Editorial Hero */
 .hero {
-  padding: 0.9rem 0 1.35rem;
-  background: radial-gradient(ellipse 90% 58% at 50% -8%, rgba(16, 185, 129, 0.14), rgba(16, 185, 129, 0.03) 50%, transparent 78%);
+  padding: 1rem 0 1.5rem;
+  background: radial-gradient(ellipse 75% 45% at 50% 0%, rgba(255, 255, 255, 0.025), transparent 72%);
 }
 
 .hero-centered {
@@ -271,22 +271,12 @@ summary:focus-visible {
 
 .hero-prism-stage {
   position: relative;
-  width: 116px;
-  height: 116px;
+  width: 112px;
+  height: 112px;
   display: flex;
   align-items: center;
   justify-content: center;
   perspective: 900px;
-}
-
-.hero-prism-aura {
-  position: absolute;
-  inset: 4%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.24) 0%, rgba(16, 185, 129, 0.06) 52%, transparent 76%);
-  filter: blur(16px);
-  pointer-events: none;
-  animation: prism-aura 5.5s ease-in-out infinite;
 }
 
 .hero-prism-img {
@@ -307,25 +297,12 @@ summary:focus-visible {
     transform: translateY(0px) rotateX(0deg) rotateY(0deg) scale(1);
   }
   50% {
-    transform: translateY(-7px) rotateX(2.5deg) rotateY(-3deg) scale(1.015);
-  }
-}
-
-@keyframes prism-aura {
-  0%,
-  100% {
-    transform: scale(0.95);
-    opacity: 0.7;
-  }
-  50% {
-    transform: scale(1.08);
-    opacity: 1;
+    transform: translateY(-5px) rotateX(2deg) rotateY(-2.5deg) scale(1.01);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-prism-img,
-  .hero-prism-aura {
+  .hero-prism-img {
     animation: none;
   }
 }
@@ -333,13 +310,10 @@ summary:focus-visible {
 .hero-centered h1 {
   font-family: 'Newsreader', Georgia, serif;
   font-weight: 400;
-  font-size: clamp(1.95rem, 6.2vw, 3.95rem);
-  line-height: 1.0;
+  font-size: clamp(1.95rem, 6.2vw, 3.85rem);
+  line-height: 1.02;
   letter-spacing: -0.025em;
-  background: linear-gradient(180deg, #fcfdff 35%, #b4b8c2 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--ink);
   max-width: 17ch;
   margin: 0 auto 0.75rem;
   overflow-wrap: break-word;
@@ -350,23 +324,33 @@ summary:focus-visible {
   font-size: 0.93rem;
   line-height: 1.52;
   max-width: 40ch;
-  margin: 0 auto 1.2rem;
+  margin: 0 auto 1.25rem;
 }
 
 .hero-ctas-centered {
   display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
   gap: 0.65rem;
   width: 100%;
 }
 
-.hero-ctas-centered .btn {
-  min-height: 42px;
-  padding: 8px 16px;
-  font-size: 14px;
+.hero-primary-cta {
+  min-height: 44px;
+  padding: 10px 24px;
+  font-size: 14.5px;
+}
+
+.hero-secondary-link {
+  color: var(--mute);
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  transition: color 0.15s ease;
+}
+
+.hero-secondary-link:hover {
+  color: var(--ink);
 }
 
 @media (min-width: 768px) {
@@ -374,15 +358,8 @@ summary:focus-visible {
     padding: 1.75rem 0 2.25rem;
   }
   .hero-prism-stage {
-    width: 148px;
-    height: 148px;
-  }
-  .hero-ctas-centered {
-    gap: 0.85rem;
-  }
-  .hero-ctas-centered .btn {
-    min-height: 44px;
-    padding: 10px 22px;
+    width: 144px;
+    height: 144px;
   }
 }
 
@@ -395,15 +372,12 @@ summary:focus-visible {
   margin: 0.9rem auto 0;
 }
 
-/* Code-Window / Stream Inspector (#06060a deep + subtle emerald aura) */
+/* Code-Window / Stream Inspector (#0d0f0e + 8% hairline, zero outer bloom) */
 .inspector {
-  background:
-    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(16, 185, 129, 0.08), transparent 70%),
-    var(--surface-deep);
-  border: 1px solid rgba(16, 185, 129, 0.2);
+  background: var(--surface-deep);
+  border: 1px solid var(--hairline);
   border-radius: var(--r-lg);
   padding: 1.25rem;
-  box-shadow: 0 -20px 70px -24px rgba(16, 185, 129, 0.16);
 }
 
 .inspector-top {
@@ -419,9 +393,9 @@ summary:focus-visible {
   gap: 0.4rem;
   padding: 4px 10px;
   border-radius: var(--r-full);
-  border: 1px solid var(--hairline-strong);
-  background: var(--surface-elevated);
-  color: var(--charcoal);
+  border: 1px solid rgba(16, 185, 129, 0.24);
+  background: rgba(16, 185, 129, 0.06);
+  color: #10b981;
   font-family: 'Geist Mono', monospace;
   font-size: 11px;
   letter-spacing: 0.04em;

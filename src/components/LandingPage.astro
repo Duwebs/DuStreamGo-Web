@@ -43,25 +43,16 @@ const stripEmoji = (text: string) =>
           </svg>
           <span>{locale.toUpperCase()}</span>
         </a>
-        <a
-          href="https://t.me/DuStreamGoBot"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-secondary btn-sm"
-        >
-          {t.nav.cta}
-        </a>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- Resend-style Calm Centered Hero -->
+    <!-- Resend-style Monochrome Editorial Hero -->
     <section class="hero">
       <div class="container hero-centered">
         <div class="hero-visual">
           <div class="hero-prism-stage">
-            <div class="hero-prism-aura" aria-hidden="true"></div>
             <img
               src="/hero-prism.png"
               alt="DuStreamGo Obsidian Play Prism"
@@ -80,12 +71,12 @@ const stripEmoji = (text: string) =>
             href="https://t.me/DuStreamGoBot"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn btn-primary"
+            class="btn btn-primary hero-primary-cta"
           >
             {t.hero.primaryCta}
           </a>
-          <a href="#pricing" class="btn btn-secondary">
-            {t.hero.secondaryCta}
+          <a href="#pricing" class="hero-secondary-link">
+            {t.hero.secondaryCta} ↓
           </a>
         </div>
         <p class="hero-meta">{t.hero.meta}</p>
