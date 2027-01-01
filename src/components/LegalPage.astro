@@ -1,0 +1,145 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import type { LocaleCode } from '../i18n/locales';
+
+interface Props {
+  locale: LocaleCode;
+  pageType: 'privacy' | 'terms' | 'stars-policy';
+}
+
+const { locale, pageType } = Astro.props;
+
+const CONTENT = {
+  privacy: {
+    title: 'Privacy Policy — DuStreamGo',
+    heading: 'Privacy Policy',
+    updated: 'Effective: January 2027',
+    sections: [
+      {
+        h: '1. Zero-Disk Stream Proxying',
+        p: 'DuStreamGo (@DuStreamGoBot) proxies supported Telegram files directly over HTTPS with HTTP Range (206 Partial Content) support. Media files are never permanently stored on our application servers.',
+      },
+      {
+        h: '2. Ephemeral Links, TTL & Revocation',
+        p: 'Every generated link is cryptographically signed (HMAC-SHA256) and expires automatically after its tier TTL (6 hours on Free, 7 days on Pro Monthly). You can view active links anytime via /myfiles and revoke any link immediately using /revoke.',
+      },
+      {
+        h: '3. Minimal State & Audit Metadata',
+        p: 'We store only minimal account state (Telegram user ID, credit balance, tier expiry, active stream slot count, and non-plaintext payment/event logs) in Postgres/Supabase to enforce quotas, prevent abuse, and process Telegram Stars receipts.',
+      },
+      {
+        h: '4. Contact',
+        p: 'For privacy requests or data questions, email duwebshq@gmail.com.',
+      },
+    ],
+  },
+  terms: {
+    title: 'Terms of Service — DuStreamGo',
+    heading: 'Terms of Service',
+    updated: 'Effective: January 2027',
+    sections: [
+      {
+        h: '1. Acceptable Use & Copyright',
+        p: 'DuStreamGo (@DuStreamGoBot) is a technical proxy tool for personal, lawful media playback. You are solely responsible for the files you forward and must not use the bot to distribute copyright-infringing, illegal, or abusive content.',
+      },
+      {
+        h: '2. Quotas, Rate Limits & Abuse Prevention',
+        p: 'Accounts are subject to tier file-size limits (150 MB Free / 2048 MB Pro), link expiry (6h Free / 7d Pro), concurrent stream slot caps (1 Free / 3 Pro), and per-user rate limits. Automated scraping or bypass attempts may result in link revocation or access restriction.',
+      },
+      {
+        h: '3. Service Availability',
+        p: 'DuStreamGo is provided on an "as-is" basis without uptime guarantees. Streaming performance depends on upstream Telegram network availability and your local connection.',
+      },
+      {
+        h: '4. Contact & Abuse Reports',
+        p: 'Report abuse, copyright concerns, or service issues to duwebshq@gmail.com.',
+      },
+    ],
+  },
+  'stars-policy': {
+    title: 'Telegram Stars & Refund Policy — DuStreamGo',
+    heading: 'Telegram Stars & Refund Policy',
+    updated: 'Effective: January 2027',
+    sections: [
+      {
+        h: '1. Native Telegram Stars (XTR) Billing',
+        p: 'All paid upgrades—Pro Monthly (250 Stars for 30 days) and Top-Up Pack (50 Stars for +15 stream credits)—are processed natively inside @DuStreamGoBot using Telegram Stars (XTR). Purchases are non-recurring.',
+      },
+      {
+        h: '2. Idempotent Delivery',
+        p: 'Every transaction is keyed by its unique telegram_payment_charge_id so entitlements are granted once and protected against duplicate webhook retries.',
+      },
+      {
+        h: '3. Support & Refunds (/paysupport)',
+        p: 'If you experience a failed entitlement grant or accidental duplicate charge, run /paysupport in @DuStreamGoBot or email duwebshq@gmail.com with your telegram_payment_charge_id. Eligible refunds are issued directly via Telegram refundStarPayment.',
+      },
+    ],
+  },
+}[pageType];
+---
+
+<Layout locale={locale}>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href={getRelativeLocaleUrl(locale, '')} class="brand">
+        <img
+          src="/logo.png"
+          alt="DuStreamGo logo"
+          width="24"
+          height="24"
+          style="border-radius: 5px; display: block;"
+        />
+        <span>DuStreamGo</span>
+      </a>
+      <div class="header-actions">
+        <a href={getRelativeLocaleUrl(locale, '')} class="btn btn-secondary btn-sm">
+          ← Home
+        </a>
+        <a
+          href="https://t.me/DuStreamGoBot"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary btn-sm"
+        >
+          Open @DuStreamGoBot
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section" style="border-top: none; padding-top: 3rem;">
+    <div class="container" style="max-width: 760px;">
+      <div class="section-head">
+        <span class="plan-tag">{CONTENT.updated}</span>
+        <h1 style="font-size: clamp(1.85rem, 4vw, 2.5rem); margin-bottom: 0.5rem;">
+          {CONTENT.heading}
+        </h1>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 1rem;">
+        {CONTENT.sections.map((sec) => (
+          <article class="guide-card">
+            <h3>{sec.h}</h3>
+            <p>{sec.p}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>DuStreamGo</strong> — Built under Duwebs
+      </div>
+      <div class="footer-links">
+        <a href={getRelativeLocaleUrl(locale, 'privacy')}>Privacy</a>
+        <a href={getRelativeLocaleUrl(locale, 'terms')}>Terms</a>
+        <a href={getRelativeLocaleUrl(locale, 'stars-policy')}>Stars Policy</a>
+        <a href="https://duhook.vercel.app" target="_blank" rel="noopener noreferrer">Duhook</a>
+        <a href="mailto:duwebshq@gmail.com">duwebshq@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</Layout>

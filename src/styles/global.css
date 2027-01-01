@@ -523,12 +523,17 @@ summary:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 0.42rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .star-icon {
   color: #f59e0b;
   flex-shrink: 0;
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.star-icon.star-muted {
+  color: var(--text-muted);
 }
 
 .pricing-card:hover .star-icon {

@@ -106,8 +106,8 @@ const stripEmoji = (text: string) =>
               <div class="range-fill"></div>
             </div>
             <div class="inspector-url-row">
-              <span class="inspector-url-text" id="demo-stream-url">https://dustreamgo.duwebs.workers.dev/s/Ab3Kp9xQ</span>
-              <button type="button" class="copy-btn" data-copy="https://dustreamgo.duwebs.workers.dev/s/Ab3Kp9xQ">
+              <span class="inspector-url-text" id="demo-stream-url">dustreamgo.vercel.app/s/Ab3Kp9xQ</span>
+              <button type="button" class="copy-btn" data-copy="https://dustreamgo.vercel.app/s/Ab3Kp9xQ">
                 Copy Link
               </button>
             </div>
@@ -173,7 +173,13 @@ const stripEmoji = (text: string) =>
             <div>
               <h3>{t.pricing.free.title}</h3>
               <div class="price-tag">
-                {t.pricing.free.price} <span>{t.pricing.free.unit}</span>
+                <span class="price-main">
+                  <svg class="star-icon star-muted" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2.4l2.86 5.8 6.4.93-4.63 4.51 1.09 6.37L12 17l-5.72 3.01 1.09-6.37-4.63-4.51 6.4-.93L12 2.4z" />
+                  </svg>
+                  <span>{t.pricing.free.price}</span>
+                </span>
+                <span class="price-unit">{t.pricing.free.unit}</span>
               </div>
               <p class="pricing-desc">{t.pricing.free.desc}</p>
               <ul class="feature-list">
@@ -305,6 +311,9 @@ const stripEmoji = (text: string) =>
           <strong>DuStreamGo</strong> — {t.footer.credit}
         </div>
         <div class="footer-links">
+          <a href={getRelativeLocaleUrl(locale, 'privacy')}>Privacy</a>
+          <a href={getRelativeLocaleUrl(locale, 'terms')}>Terms</a>
+          <a href={getRelativeLocaleUrl(locale, 'stars-policy')}>Stars Policy</a>
           <a href="https://t.me/DuStreamGoBot" target="_blank" rel="noopener noreferrer">
             @DuStreamGoBot
           </a>
