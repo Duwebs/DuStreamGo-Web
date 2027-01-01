@@ -14,19 +14,19 @@ const t = getTranslations(locale);
 const stripEmoji = (text: string) =>
   text.replace(/[\u{1F300}-\u{1FAFF}\u26A1\u25B6\u2B07\u2605\uFE0F]/gu, '').trim();
 
-const BOT_COPY_LABELS: Record<LocaleCode, { copy: string; copied: string }> = {
-  en: { copy: 'Copy bot link', copied: 'Copied t.me/DuStreamGoBot' },
-  es: { copy: 'Copiar enlace del bot', copied: '¡Enlace copiado!' },
-  ja: { copy: 'ボットのリンクをコピー', copied: 'コピーしました！' },
-  fr: { copy: 'Copier le lien du bot', copied: 'Lien copié !' },
-  de: { copy: 'Bot-Link kopieren', copied: 'Link kopiert!' },
-  pt: { copy: 'Copiar link do bot', copied: 'Link copiado!' },
-  ko: { copy: '봇 링크 복사', copied: '복사되었습니다!' },
-  it: { copy: 'Copia link del bot', copied: 'Link copiato!' },
-  ru: { copy: 'Скопировать ссылку на бота', copied: 'Ссылка скопирована!' },
-  ar: { copy: 'نسخ رابط البوت', copied: 'تم نسخ الرابط!' },
+const HERO_PRICING_LABELS: Record<LocaleCode, string> = {
+  en: 'Start free · See plans ↓',
+  es: 'Empieza gratis · Ver planes ↓',
+  ja: '無料で始める · プランを見る ↓',
+  fr: 'Essayer gratuitement · Voir les offres ↓',
+  de: 'Kostenlos starten · Pläne ansehen ↓',
+  pt: 'Começar grátis · Ver planos ↓',
+  ko: '무료로 시작 · 요금제 보기 ↓',
+  it: 'Inizia gratis · Vedi i piani ↓',
+  ru: 'Начать бесплатно · Тарифы ↓',
+  ar: 'ابدأ مجانًا · عرض الخطط ↓',
 };
-const botCopy = BOT_COPY_LABELS[locale];
+const heroPricingLabel = HERO_PRICING_LABELS[locale];
 ---
 
 <Layout locale={locale}>
@@ -90,19 +90,9 @@ const botCopy = BOT_COPY_LABELS[locale];
           >
             {t.hero.primaryCta}
           </a>
-          <button
-            type="button"
-            class="hero-secondary-link hero-copy-bot"
-            data-copy-bot="https://t.me/DuStreamGoBot"
-            data-copy-text={botCopy.copy}
-            data-copied-text={botCopy.copied}
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-            </svg>
-            <span data-copy-bot-label>{botCopy.copy}</span>
-          </button>
+          <a href="#pricing" class="hero-secondary-link">
+            {heroPricingLabel}
+          </a>
         </div>
       </div>
     </section>
