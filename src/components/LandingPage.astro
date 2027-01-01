@@ -197,7 +197,13 @@ const stripEmoji = (text: string) =>
               <span class="plan-tag">{stripEmoji(t.pricing.pro.badge)}</span>
               <h3>{t.pricing.pro.title}</h3>
               <div class="price-tag">
-                {t.pricing.pro.price} <span>{t.pricing.pro.unit}</span>
+                <span class="price-main">
+                  <svg class="star-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2.4l2.86 5.8 6.4.93-4.63 4.51 1.09 6.37L12 17l-5.72 3.01 1.09-6.37-4.63-4.51 6.4-.93L12 2.4z" />
+                  </svg>
+                  <span>{t.pricing.pro.price}</span>
+                </span>
+                <span class="price-unit">{t.pricing.pro.unit}</span>
               </div>
               <p class="pricing-desc">{t.pricing.pro.desc}</p>
               <ul class="feature-list">
@@ -220,7 +226,13 @@ const stripEmoji = (text: string) =>
             <div>
               <h3>{t.pricing.topup.title}</h3>
               <div class="price-tag">
-                {t.pricing.topup.price} <span>{t.pricing.topup.unit}</span>
+                <span class="price-main">
+                  <svg class="star-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2.4l2.86 5.8 6.4.93-4.63 4.51 1.09 6.37L12 17l-5.72 3.01 1.09-6.37-4.63-4.51 6.4-.93L12 2.4z" />
+                  </svg>
+                  <span>{t.pricing.topup.price}</span>
+                </span>
+                <span class="price-unit">{t.pricing.topup.unit}</span>
               </div>
               <p class="pricing-desc">{t.pricing.topup.desc}</p>
               <ul class="feature-list">

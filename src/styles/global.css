@@ -513,9 +513,39 @@ summary:focus-visible {
   font-weight: 600;
   color: var(--text);
   margin: 0.45rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem;
 }
 
-.price-tag span {
+.price-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.star-icon {
+  color: #f59e0b;
+  flex-shrink: 0;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pricing-card:hover .star-icon {
+  transform: scale(1.12) rotate(8deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star-icon {
+    transition: none;
+  }
+  .pricing-card:hover .star-icon {
+    transform: none;
+  }
+}
+
+.price-tag span.price-unit,
+.price-tag > span:not(.price-main) {
   font-family: 'Inter', sans-serif;
   font-size: 0.84rem;
   font-weight: 400;
