@@ -275,12 +275,23 @@ summary:focus-visible {
 
 .hero-prism-stage {
   position: relative;
-  width: 168px;
-  height: 168px;
+  width: 204px;
+  height: 204px;
   display: flex;
   align-items: center;
   justify-content: center;
-  perspective: 900px;
+  animation: plane-micro-hover 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes plane-micro-hover {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
 }
 
 .hero-prism-img {
@@ -288,26 +299,65 @@ summary:focus-visible {
   height: 100%;
   object-fit: contain;
   display: block;
-  mix-blend-mode: lighten;
-  -webkit-mask-image: radial-gradient(circle, #000 54%, transparent 92%);
-  mask-image: radial-gradient(circle, #000 54%, transparent 92%);
-  animation: prism-levitate 6.5s ease-in-out infinite;
-  will-change: transform;
 }
 
-@keyframes prism-levitate {
-  0%,
-  100% {
-    transform: translateY(0px) rotateX(0deg) rotateY(0deg) scale(1);
+.plane-sun-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: url('/hero-plane.png');
+  mask-image: url('/hero-plane.png');
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+.plane-sun-sheen::after {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    -52deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.06) 43%,
+    rgba(255, 255, 255, 0.28) 49%,
+    rgba(167, 243, 208, 0.16) 52%,
+    rgba(255, 255, 255, 0.06) 57%,
+    transparent 66%
+  );
+  transform: translate3d(55%, -55%, 0);
+  animation: sun-glide 3.8s cubic-bezier(0.35, 0, 0.25, 1) infinite;
+  mix-blend-mode: screen;
+}
+
+@keyframes sun-glide {
+  0% {
+    transform: translate3d(55%, -55%, 0);
+    opacity: 0;
   }
-  50% {
-    transform: translateY(-5px) rotateX(2deg) rotateY(-2.5deg) scale(1.01);
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-55%, 55%, 0);
+    opacity: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-prism-img {
+  .hero-prism-stage {
     animation: none;
+  }
+  .plane-sun-sheen::after {
+    animation: none;
+    opacity: 0;
   }
 }
 
@@ -396,8 +446,8 @@ summary:focus-visible {
     padding: 3.25rem 0 5.5rem;
   }
   .hero-prism-stage {
-    width: 208px;
-    height: 208px;
+    width: 236px;
+    height: 236px;
   }
   .hero-ctas-centered {
     flex-direction: row;
