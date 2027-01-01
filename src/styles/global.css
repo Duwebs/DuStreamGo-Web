@@ -385,109 +385,52 @@ summary:focus-visible {
   border: 1px solid var(--border-strong);
 }
 
-/* Tilted Media Tile Cluster (Signature Graphic) */
-.showcase-card {
-  position: relative;
-  overflow: hidden;
-  border-radius: 22px;
-  padding: 2rem 1.5rem;
-  background: linear-gradient(135deg, #064e3b 0%, #065f46 42%, #059669 100%);
-  border: 1px solid rgba(52, 211, 153, 0.35);
-  color: #ffffff;
-}
-
-.showcase-content {
-  position: relative;
-  z-index: 2;
-  max-width: 480px;
-}
-
-.showcase-pill {
-  display: inline-flex;
+/* Original Matte-Black + Emerald Hairline Waveform Card */
+.waveform-card {
+  display: grid;
+  gap: 1.5rem;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.3rem 0.75rem;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  padding: 1.65rem;
+  background: #050505;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.waveform-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.waveform-copy h2 {
+  font-size: clamp(1.65rem, 3.6vw, 2.3rem);
+  color: var(--text);
+}
+
+.waveform-specs {
+  color: var(--text-secondary);
   font-size: 0.78rem;
-  font-weight: 500;
-  margin-bottom: 1rem;
+  margin: 0;
+  line-height: 1.5;
 }
 
-.showcase-card h2 {
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  color: #ffffff;
-  margin-bottom: 0.65rem;
+.waveform-graphic {
+  width: 100%;
 }
 
-.showcase-card p {
-  color: rgba(255, 255, 255, 0.85);
-  margin: 0 0 1.4rem;
-  font-size: 0.96rem;
-}
-
-.showcase-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.85rem 1.65rem;
-  border-radius: 12px;
-  background: #ffffff;
-  color: #050505;
-  font-weight: 600;
-  font-size: 0.95rem;
-  transition: transform 0.15s ease, background-color 0.15s ease;
-}
-
-.showcase-cta:hover {
-  background: #f4f4f5;
-  transform: translateY(-1px);
-}
-
-.tile-cluster {
-  display: none;
+.waveform-svg {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 @media (min-width: 768px) {
-  .showcase-card {
-    padding: 2.75rem 2.5rem;
-  }
-  .tile-cluster {
-    position: absolute;
-    right: -18px;
-    top: 50%;
-    transform: translateY(-50%) rotate(-10deg);
-    display: grid;
-    grid-template-columns: repeat(2, 84px);
-    gap: 8px;
-    z-index: 1;
-  }
-  [dir="rtl"] .tile-cluster {
-    right: auto;
-    left: -18px;
-    transform: translateY(-50%) rotate(10deg);
+  .waveform-card {
+    grid-template-columns: 1.15fr 0.85fr;
+    padding: 2.25rem;
   }
 }
-
-.media-tile {
-  width: 84px;
-  height: 84px;
-  border-radius: 14px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Geist Mono', ui-monospace, monospace;
-  font-weight: 600;
-  font-size: 0.85rem;
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
-}
-
-.tile-dark { background: #09090b; color: #ededed; border: 1px solid rgba(255,255,255,0.16); }
-.tile-amber { background: #f59e0b; color: #09090b; }
-.tile-blue { background: #2563eb; color: #ffffff; }
-.tile-white { background: #ffffff; color: #09090b; }
 
 [dir="rtl"] .inspector-inner-tag {
   left: auto;
