@@ -105,10 +105,19 @@ const stripEmoji = (text: string) =>
             <div class="range-track" aria-hidden="true">
               <div class="range-fill"></div>
             </div>
-            <div class="inspector-url">https://dustreamgo.../s/Ab3Kp9xQ</div>
+            <div class="inspector-url-row">
+              <span class="inspector-url-text" id="demo-stream-url">https://dustreamgo.duwebs.workers.dev/s/Ab3Kp9xQ</span>
+              <button type="button" class="copy-btn" data-copy="https://dustreamgo.duwebs.workers.dev/s/Ab3Kp9xQ">
+                Copy Link
+              </button>
+            </div>
             <div class="inspector-actions">
-              <span class="inspector-btn primary">{stripEmoji(t.hero.mockStreamBtn)}</span>
-              <span class="inspector-btn">{stripEmoji(t.hero.mockDownloadBtn)}</span>
+              <a href="https://t.me/DuStreamGoBot" target="_blank" rel="noopener noreferrer" class="inspector-btn primary">
+                {stripEmoji(t.hero.mockStreamBtn)}
+              </a>
+              <a href="https://t.me/DuStreamGoBot" target="_blank" rel="noopener noreferrer" class="inspector-btn">
+                {stripEmoji(t.hero.mockDownloadBtn)}
+              </a>
             </div>
           </div>
         </div>
@@ -230,6 +239,12 @@ const stripEmoji = (text: string) =>
             </a>
           </article>
         </div>
+        <div class="trust-strip" aria-label="Trust and billing guarantees">
+          <span class="trust-item"><span class="status-dot" aria-hidden="true"></span> Zero disk storage</span>
+          <span class="trust-item"><span class="status-dot" aria-hidden="true"></span> Auto-expiring links</span>
+          <span class="trust-item"><span class="status-dot" aria-hidden="true"></span> Native Telegram Stars checkout</span>
+          <span class="trust-item">Support: <a href="mailto:duwebshq@gmail.com">duwebshq@gmail.com</a></span>
+        </div>
         <p class="pricing-note">{t.pricing.note}</p>
       </div>
     </section>
@@ -282,9 +297,14 @@ const stripEmoji = (text: string) =>
             @DuStreamGoBot
           </a>
           <a href="https://duhook.vercel.app" target="_blank" rel="noopener noreferrer">
-            duhook.vercel.app
+            Duhook
           </a>
-          <a href="mailto:duwebshq@gmail.com">duwebshq@gmail.com</a>
+          <span class="email-group">
+            <a href="mailto:duwebshq@gmail.com">duwebshq@gmail.com</a>
+            <button type="button" class="copy-btn" data-copy="duwebshq@gmail.com" aria-label="Copy support email">
+              Copy
+            </button>
+          </span>
         </div>
       </div>
 
@@ -302,4 +322,25 @@ const stripEmoji = (text: string) =>
       </nav>
     </div>
   </footer>
+
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+      const original = btn.textContent?.trim() || 'Copy';
+      btn.addEventListener('click', async () => {
+        const val = btn.dataset.copy;
+        if (!val) return;
+        try {
+          await navigator.clipboard.writeText(val);
+          btn.textContent = 'Copied!';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.textContent = original;
+            btn.classList.remove('copied');
+          }, 1800);
+        } catch {
+          btn.textContent = original;
+        }
+      });
+    });
+  </script>
 </Layout>
