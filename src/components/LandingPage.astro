@@ -107,60 +107,33 @@ const botCopy = BOT_COPY_LABELS[locale];
       </div>
     </section>
 
-    <!-- Stream Inspector Preview (Dedicated Band Below Hero) -->
+    <!-- Clean Product Demo Video (Zero Clutter) -->
     <section class="section" style="border-top: none; padding-top: 0;">
-      <div class="container" style="max-width: 720px;">
-        <div class="inspector" aria-label="DuStreamGo stream proxy inspector">
-          <div class="inspector-top">
-            <span class="inspector-pill">HTTP 206 PROXY</span>
-            <span class="inspector-status">
-              <span class="status-dot" aria-hidden="true"></span>
-              {t.hero.mockStatus}
-            </span>
+      <div class="container" style="max-width: 780px;">
+        <div class="demo-card" aria-label="DuStreamGo product demo video">
+          <div class="demo-card-head">
+            <h2 class="demo-card-title">Stream or Download Any File</h2>
+            <p class="demo-card-sub">Forward videos, PDFs, ZIPs, or audio up to 2,048 MB to @DuStreamGoBot — served via temporary links that auto-expire (6h Free / 7d Pro).</p>
           </div>
-
-          <div class="inspector-hero-stat">2,048 MB</div>
-          <div class="inspector-hero-sub">Zero-disk streaming · Instant seek</div>
-          <hr class="dotted-rule" />
-
-          <div class="inspector-inner">
-            <span class="inspector-inner-tag">STREAM INSPECTOR</span>
-            <div class="inspector-row">
-              <span class="inspector-label">File</span>
-              <span class="inspector-val">lecture_1080p.mp4</span>
-            </div>
-            <div class="inspector-row">
-              <span class="inspector-label">Media</span>
-              <span class="inspector-val">{t.hero.mockFileMeta}</span>
-            </div>
-            <div class="inspector-row">
-              <span class="inspector-label">Range</span>
-              <span class="inspector-val">bytes=0-524287/193462272</span>
-            </div>
-            <div class="range-track" aria-hidden="true">
-              <div class="range-fill"></div>
-            </div>
-            <div class="inspector-url-row">
-              <span class="inspector-url-text" id="demo-stream-url">dustreamgo.vercel.app/s/Ab3Kp9xQ</span>
-              <button type="button" class="copy-btn" data-copy="https://dustreamgo.vercel.app/s/Ab3Kp9xQ">
-                Copy Link
-              </button>
-            </div>
-            <div class="inspector-actions">
-              <a href="https://t.me/DuStreamGoBot" target="_blank" rel="noopener noreferrer" class="inspector-btn primary">
-                {stripEmoji(t.hero.mockStreamBtn)}
-              </a>
-              <a href="https://t.me/DuStreamGoBot" target="_blank" rel="noopener noreferrer" class="inspector-btn">
-                {stripEmoji(t.hero.mockDownloadBtn)}
-              </a>
-            </div>
+          <div class="demo-video-wrap">
+            <video
+              class="demo-video"
+              src="/demo.mp4"
+              poster="/demo-poster.jpg"
+              autoplay
+              muted
+              loop
+              playsinline
+              controls
+              preload="metadata"
+            ></video>
           </div>
-
           <a href="https://t.me/DuStreamGoBot" target="_blank" rel="noopener noreferrer" class="inspector-bar-action">
             <span class="inspector-logo-tile">
               <img src="/logo.png" alt="" width="36" height="36" style="display: block;" />
             </span>
-            <span style="font-weight: 500; font-size: 0.9rem;">{t.hero.primaryCta}</span>
+            <span style="font-weight: 500; font-size: 0.92rem; flex: 1;">{t.hero.primaryCta}</span>
+            <span style="color: var(--mute); font-size: 0.92rem;" aria-hidden="true">→</span>
           </a>
         </div>
       </div>
@@ -257,7 +230,7 @@ const botCopy = BOT_COPY_LABELS[locale];
           <p>{t.pricing.sub}</p>
         </div>
         <div class="pricing-grid">
-          <article class="pricing-card">
+          <article class="pricing-card pricing-card--free">
             <div>
               <h3>{t.pricing.free.title}</h3>
               <div class="price-tag">
@@ -287,7 +260,7 @@ const botCopy = BOT_COPY_LABELS[locale];
             </a>
           </article>
 
-          <article class="pricing-card featured">
+          <article class="pricing-card pricing-card--pro featured">
             <div>
               <span class="plan-tag">{stripEmoji(t.pricing.pro.badge)}</span>
               <h3>{t.pricing.pro.title}</h3>
@@ -326,7 +299,7 @@ const botCopy = BOT_COPY_LABELS[locale];
             </a>
           </article>
 
-          <article class="pricing-card">
+          <article class="pricing-card pricing-card--topup">
             <div>
               <h3>{t.pricing.topup.title}</h3>
               <div class="price-tag">
@@ -410,56 +383,29 @@ const botCopy = BOT_COPY_LABELS[locale];
       </div>
     </section>
 
-    <!-- Original Matte-Black + Emerald Waveform Stream Card -->
+    <!-- Join / Start Streaming CTA Card -->
     <section class="section" style="border-top: none; padding-top: 1rem;">
-      <div class="container">
+      <div class="container" style="max-width: 780px;">
         <div class="waveform-card">
           <div class="waveform-copy">
-            <span class="inspector-pill">
+            <span class="cta-pill">
               <span class="status-dot" aria-hidden="true"></span>
-              @DuStreamGoBot · HTTP 206
+              Start streaming free
             </span>
             <h2>
-              Stream Telegram media <span class="serif-italic">without the wait</span>
+              Start using @DuStreamGoBot
             </h2>
-            <p class="mono waveform-specs">
-              Free: 150 MB / 6h / 1 slot · Pro: 2048 MB / 7d / 3 slots · Top-Up: +15 credits
+            <p class="waveform-specs">
+              Forward any file up to 2,048 MB. Instant stream &amp; direct download links that auto-expire.
             </p>
             <a
               href="https://t.me/DuStreamGoBot"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-primary"
+              class="btn btn-primary cta-card-btn"
             >
               {t.hero.primaryCta}
             </a>
-          </div>
-          <div class="waveform-graphic" aria-hidden="true">
-            <svg viewBox="0 0 360 140" fill="none" xmlns="http://www.w3.org/2000/svg" class="waveform-svg">
-              <rect x="0.5" y="0.5" width="359" height="139" rx="11.5" fill="#050505" stroke="rgba(255,255,255,0.08)" />
-              <line x1="0" y1="35" x2="360" y2="35" stroke="rgba(255,255,255,0.05)" stroke-dasharray="3 3" />
-              <line x1="0" y1="70" x2="360" y2="70" stroke="rgba(255,255,255,0.05)" stroke-dasharray="3 3" />
-              <line x1="0" y1="105" x2="360" y2="105" stroke="rgba(255,255,255,0.05)" stroke-dasharray="3 3" />
-              <rect x="28" y="56" width="8" height="28" rx="4" fill="#1f2937" />
-              <rect x="44" y="42" width="8" height="56" rx="4" fill="#10b981" fill-opacity="0.35" />
-              <rect x="60" y="28" width="8" height="84" rx="4" fill="#10b981" fill-opacity="0.6" />
-              <rect x="76" y="48" width="8" height="44" rx="4" fill="#10b981" fill-opacity="0.45" />
-              <rect x="92" y="22" width="8" height="96" rx="4" fill="#10b981" />
-              <rect x="108" y="38" width="8" height="64" rx="4" fill="#10b981" fill-opacity="0.8" />
-              <rect x="124" y="52" width="8" height="36" rx="4" fill="#10b981" fill-opacity="0.5" />
-              <rect x="140" y="30" width="8" height="80" rx="4" fill="#10b981" />
-              <rect x="156" y="44" width="8" height="52" rx="4" fill="#10b981" fill-opacity="0.7" />
-              <rect x="172" y="18" width="8" height="104" rx="4" fill="#34d399" />
-              <rect x="188" y="40" width="8" height="60" rx="4" fill="#10b981" fill-opacity="0.75" />
-              <rect x="204" y="54" width="8" height="32" rx="4" fill="#10b981" fill-opacity="0.4" />
-              <rect x="220" y="34" width="8" height="72" rx="4" fill="#10b981" fill-opacity="0.65" />
-              <rect x="236" y="48" width="8" height="44" rx="4" fill="#1f2937" />
-              <rect x="252" y="58" width="8" height="24" rx="4" fill="#1f2937" />
-              <rect x="268" y="46" width="8" height="48" rx="4" fill="#1f2937" />
-              <rect x="284" y="54" width="8" height="32" rx="4" fill="#1f2937" />
-              <rect x="300" y="60" width="8" height="20" rx="4" fill="#1f2937" />
-              <rect x="316" y="52" width="8" height="36" rx="4" fill="#1f2937" />
-            </svg>
           </div>
         </div>
       </div>
@@ -547,6 +493,27 @@ const botCopy = BOT_COPY_LABELS[locale];
         } catch {
           if (label) label.textContent = defaultText;
         }
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-seek-track]').forEach((track) => {
+      const fill = track.querySelector<HTMLElement>('[data-seek-fill]');
+      const thumb = track.querySelector<HTMLElement>('[data-seek-thumb]');
+      const container = track.closest('.seek-demo');
+      const timeEl = container?.querySelector<HTMLElement>('[data-seek-time]');
+      const hintEl = container?.querySelector<HTMLElement>('[data-seek-hint]');
+      const totalSec = 42 * 60 + 15;
+      track.addEventListener('click', (e) => {
+        const rect = track.getBoundingClientRect();
+        const pct = Math.min(0.96, Math.max(0.04, (e.clientX - rect.left) / rect.width));
+        const pctStr = `${Math.round(pct * 100)}%`;
+        if (fill) fill.style.width = pctStr;
+        if (thumb) thumb.style.left = pctStr;
+        const sec = Math.round(totalSec * pct);
+        const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+        const ss = String(sec % 60).padStart(2, '0');
+        if (timeEl) timeEl.textContent = `${mm}:${ss} / 42:15`;
+        if (hintEl) hintEl.textContent = 'Instant jump · 0 MB saved';
       });
     });
 
