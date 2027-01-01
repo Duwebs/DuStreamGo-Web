@@ -10,14 +10,20 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = getTranslations(locale);
+
+const stripEmoji = (text: string) =>
+  text.replace(/[\u{1F300}-\u{1FAFF}\u26A1\u25B6\u2B07\u2605\uFE0F]/gu, '').trim();
 ---
 
 <Layout locale={locale}>
   <header class="site-header">
     <div class="container header-inner">
       <a href={getRelativeLocaleUrl(locale, '')} class="brand">
-        <span class="brand-mark" aria-hidden="true">▶</span>
-        <span class="font-display">DuStreamGo</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5" />
+          <path d="M9.5 7.5L16.5 12L9.5 16.5V7.5Z" fill="#10b981" />
+        </svg>
+        <span>DuStreamGo</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#how-it-works">{t.nav.howItWorks}</a>
@@ -28,7 +34,11 @@ const t = getTranslations(locale);
       </nav>
       <div class="header-actions">
         <a href="#languages" class="lang-jump" aria-label={t.nav.languageLabel}>
-          🌐 {locale.toUpperCase()}
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+          </svg>
+          <span>{locale.toUpperCase()}</span>
         </a>
         <a
           href="https://t.me/DuStreamGoBot"
@@ -47,7 +57,10 @@ const t = getTranslations(locale);
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="badge">{t.hero.badge}</span>
+          <div class="status-line">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>{stripEmoji(t.hero.badge)}</span>
+          </div>
           <h1>{t.hero.h1}</h1>
           <p class="hero-sub">{t.hero.sub}</p>
           <div class="hero-ctas">
@@ -61,45 +74,55 @@ const t = getTranslations(locale);
             </a>
             <a href="#pricing" class="btn btn-secondary">{t.hero.secondaryCta}</a>
           </div>
-          <p class="hero-meta">{t.hero.meta}</p>
+          <p class="hero-meta mono">{t.hero.meta}</p>
         </div>
 
-        <div class="phone-frame" aria-label="DuStreamGo 3-step bot preview">
-          <div class="phone-notch"></div>
-          <div class="phone-screen">
-            <div class="chat-header">
-              <strong>@DuStreamGoBot</strong>
-              <span style="color: #34d399;">{t.hero.mockStatus}</span>
+        <!-- Stream Inspector Visual (Vercel/Railway style) -->
+        <div class="inspector" aria-label="DuStreamGo stream proxy inspector">
+          <div class="inspector-bar">
+            <span class="mono">GET /s/Ab3Kp9xQ2mR8</span>
+            <span class="inspector-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              206 Partial Content
+            </span>
+          </div>
+          <div class="inspector-body">
+            <div class="inspector-row">
+              <span class="inspector-label">Bot</span>
+              <span class="inspector-val">@DuStreamGoBot · {t.hero.mockStatus}</span>
             </div>
-            <div class="chat-bubble user">
-              <strong>forwarded_lecture_1080p.mp4</strong>
-              <div style="color: #a1a1aa; font-size: 0.72rem;">{t.hero.mockFileMeta}</div>
+            <div class="inspector-row">
+              <span class="inspector-label">Source</span>
+              <span class="inspector-val">lecture_1080p.mp4 ({t.hero.mockFileMeta})</span>
             </div>
-            <div class="chat-bubble">
-              <strong>{t.hero.mockReadyTitle}</strong>
-              <div style="color: #a1a1aa; font-size: 0.72rem;">{t.hero.mockReadyMeta}</div>
-              <span class="mock-url">https://dustreamgo.../s/Ab3Kp9xQ</span>
-              <div class="mock-actions">
-                <span class="mock-btn primary">{t.hero.mockStreamBtn}</span>
-                <span class="mock-btn">{t.hero.mockDownloadBtn}</span>
-              </div>
+            <div class="inspector-row">
+              <span class="inspector-label">Range</span>
+              <span class="inspector-val">bytes=0-524287/193462272</span>
+            </div>
+            <div class="range-track" aria-hidden="true">
+              <div class="range-fill"></div>
+            </div>
+            <div class="inspector-url">https://dustreamgo.../s/Ab3Kp9xQ</div>
+            <div class="inspector-actions">
+              <span class="inspector-btn primary">{stripEmoji(t.hero.mockStreamBtn)}</span>
+              <span class="inspector-btn">{stripEmoji(t.hero.mockDownloadBtn)}</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- How It Works -->
+    <!-- How It Works (1px Hairline Strip) -->
     <section id="how-it-works" class="section">
       <div class="container">
         <div class="section-head">
           <h2>{t.howItWorks.heading}</h2>
           <p>{t.howItWorks.sub}</p>
         </div>
-        <div class="grid-3">
+        <div class="hairline-grid-3">
           {t.howItWorks.steps.map((step, idx) => (
-            <article class="card">
-              <span class="step-num">{idx + 1}</span>
+            <article class="hairline-cell">
+              <span class="step-index">0{idx + 1}</span>
               <h3>{step.title}</h3>
               <p>{step.body}</p>
             </article>
@@ -108,16 +131,16 @@ const t = getTranslations(locale);
       </div>
     </section>
 
-    <!-- Key Features -->
+    <!-- Key Features (Asymmetric 2+4 Bento Grid) -->
     <section id="features" class="section">
       <div class="container">
         <div class="section-head">
           <h2>{t.features.heading}</h2>
           <p>{t.features.sub}</p>
         </div>
-        <div class="grid-3">
-          {t.features.items.map((item) => (
-            <article class="card">
+        <div class="bento-grid">
+          {t.features.items.map((item, idx) => (
+            <article class={`hairline-cell ${idx < 2 ? 'bento-wide' : ''}`}>
               <h3>{item.title}</h3>
               <p>{item.body}</p>
             </article>
@@ -133,14 +156,14 @@ const t = getTranslations(locale);
           <h2>{t.pricing.heading}</h2>
           <p>{t.pricing.sub}</p>
         </div>
-        <div class="grid-3">
-          <article class="card pricing-card">
+        <div class="pricing-grid">
+          <article class="pricing-card">
             <div>
               <h3>{t.pricing.free.title}</h3>
               <div class="price-tag">
                 {t.pricing.free.price} <span>{t.pricing.free.unit}</span>
               </div>
-              <p>{t.pricing.free.desc}</p>
+              <p class="pricing-desc">{t.pricing.free.desc}</p>
               <ul class="feature-list">
                 {t.pricing.free.bullets.map((b) => (
                   <li>{b}</li>
@@ -157,14 +180,14 @@ const t = getTranslations(locale);
             </a>
           </article>
 
-          <article class="card pricing-card featured">
+          <article class="pricing-card featured">
             <div>
-              <span class="badge" style="margin-bottom: 0.6rem;">{t.pricing.pro.badge}</span>
+              <span class="plan-tag">{stripEmoji(t.pricing.pro.badge)}</span>
               <h3>{t.pricing.pro.title}</h3>
               <div class="price-tag">
                 {t.pricing.pro.price} <span>{t.pricing.pro.unit}</span>
               </div>
-              <p>{t.pricing.pro.desc}</p>
+              <p class="pricing-desc">{t.pricing.pro.desc}</p>
               <ul class="feature-list">
                 {t.pricing.pro.bullets.map((b) => (
                   <li>{b}</li>
@@ -181,13 +204,13 @@ const t = getTranslations(locale);
             </a>
           </article>
 
-          <article class="card pricing-card">
+          <article class="pricing-card">
             <div>
               <h3>{t.pricing.topup.title}</h3>
               <div class="price-tag">
                 {t.pricing.topup.price} <span>{t.pricing.topup.unit}</span>
               </div>
-              <p>{t.pricing.topup.desc}</p>
+              <p class="pricing-desc">{t.pricing.topup.desc}</p>
               <ul class="feature-list">
                 {t.pricing.topup.bullets.map((b) => (
                   <li>{b}</li>
@@ -217,7 +240,7 @@ const t = getTranslations(locale);
         </div>
         <div class="grid-2">
           {t.guide.cards.map((card) => (
-            <article class="card">
+            <article class="guide-card">
               <h3>{card.title}</h3>
               <p>{card.body}</p>
             </article>
