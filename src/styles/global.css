@@ -247,10 +247,10 @@ summary:focus-visible {
   border-color: rgba(255, 255, 255, 0.26);
 }
 
-/* Resend-style Calm Centered Hero */
+/* Resend-style Calm Centered Hero with Subtle Emerald Atmosphere */
 .hero {
   padding: 1.5rem 0 3rem;
-  background: radial-gradient(ellipse 65% 45% at 50% 0%, rgba(16, 185, 129, 0.06), transparent 72%);
+  background: radial-gradient(ellipse 80% 52% at 50% 0%, rgba(16, 185, 129, 0.13), rgba(16, 185, 129, 0.035) 48%, transparent 76%);
 }
 
 .hero-centered {
@@ -263,7 +263,7 @@ summary:focus-visible {
 }
 
 .hero-visual {
-  margin-bottom: 1.15rem;
+  margin-bottom: 0.85rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -271,8 +271,8 @@ summary:focus-visible {
 
 .hero-prism-stage {
   position: relative;
-  width: 210px;
-  height: 210px;
+  width: 236px;
+  height: 236px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -281,10 +281,10 @@ summary:focus-visible {
 
 .hero-prism-aura {
   position: absolute;
-  inset: 12%;
+  inset: 8%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.14) 0%, rgba(16, 185, 129, 0.02) 55%, transparent 75%);
-  filter: blur(14px);
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.22) 0%, rgba(16, 185, 129, 0.05) 52%, transparent 76%);
+  filter: blur(18px);
   pointer-events: none;
   animation: prism-aura 5.5s ease-in-out infinite;
 }
@@ -365,8 +365,8 @@ summary:focus-visible {
   width: 100%;
   min-height: 46px;
   border-radius: var(--r-full);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.14), rgba(16, 185, 129, 0.04));
+  border: 1px solid rgba(16, 185, 129, 0.34);
   color: var(--ink);
   font-size: 15px;
   font-weight: 500;
@@ -374,8 +374,8 @@ summary:focus-visible {
 }
 
 .btn-hero-glass:hover {
-  background: rgba(16, 185, 129, 0.1);
-  border-color: rgba(16, 185, 129, 0.42);
+  background: rgba(16, 185, 129, 0.2);
+  border-color: rgba(16, 185, 129, 0.56);
   transform: translateY(-1px);
 }
 
@@ -396,8 +396,8 @@ summary:focus-visible {
     padding: 2.75rem 0 4rem;
   }
   .hero-prism-stage {
-    width: 256px;
-    height: 256px;
+    width: 272px;
+    height: 272px;
   }
   .hero-ctas-centered {
     flex-direction: row;
@@ -418,12 +418,15 @@ summary:focus-visible {
   margin: 0;
 }
 
-/* Code-Window / Stream Inspector (#06060a deep + 14% hairline, zero drop shadows) */
+/* Code-Window / Stream Inspector (#06060a deep + subtle emerald aura) */
 .inspector {
-  background: var(--surface-deep);
-  border: 1px solid var(--hairline-strong);
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(16, 185, 129, 0.08), transparent 70%),
+    var(--surface-deep);
+  border: 1px solid rgba(16, 185, 129, 0.2);
   border-radius: var(--r-lg);
   padding: 1.25rem;
+  box-shadow: 0 -20px 70px -24px rgba(16, 185, 129, 0.16);
 }
 
 .inspector-top {
