@@ -263,137 +263,69 @@ summary:focus-visible {
 }
 
 .hero-visual {
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.15rem;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.stream-core {
+.hero-prism-stage {
   position: relative;
-  width: 204px;
-  height: 204px;
+  width: 210px;
+  height: 210px;
   display: flex;
   align-items: center;
   justify-content: center;
+  perspective: 900px;
 }
 
-.stream-core-aura {
+.hero-prism-aura {
   position: absolute;
-  inset: 14%;
+  inset: 12%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.16) 0%, rgba(16, 185, 129, 0.03) 50%, transparent 75%);
-  filter: blur(10px);
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.14) 0%, rgba(16, 185, 129, 0.02) 55%, transparent 75%);
+  filter: blur(14px);
   pointer-events: none;
-  animation: core-aura 4.5s ease-in-out infinite;
+  animation: prism-aura 5.5s ease-in-out infinite;
 }
 
-.stream-core-svg {
+.hero-prism-img {
   width: 100%;
   height: 100%;
+  object-fit: contain;
   display: block;
-  overflow: visible;
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(circle, #000 58%, transparent 94%);
+  mask-image: radial-gradient(circle, #000 58%, transparent 94%);
+  animation: prism-levitate 6.5s ease-in-out infinite;
+  will-change: transform;
 }
 
-.stream-orbit-outer {
-  transform-origin: 120px 120px;
-  animation: orbit-cw 28s linear infinite;
-}
-
-.stream-orbit-mid {
-  transform-origin: 120px 120px;
-  animation: orbit-ccw 16s linear infinite;
-}
-
-.stream-packet {
-  stroke-dasharray: 44 196;
-  stroke-dashoffset: 240;
-  animation: packet-flow 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-.stream-core-emblem {
-  transform-origin: 120px 120px;
-  animation: emblem-pulse 3.2s ease-in-out infinite;
-}
-
-.stream-core-tag {
-  position: absolute;
-  bottom: 4px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 2px 9px;
-  border-radius: var(--r-full);
-  background: rgba(10, 10, 12, 0.92);
-  border: 1px solid var(--hairline-strong);
-  font-family: 'Geist Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 0.06em;
-  color: var(--charcoal);
-  white-space: nowrap;
-}
-
-@keyframes orbit-cw {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes orbit-ccw {
-  to {
-    transform: rotate(-360deg);
-  }
-}
-
-@keyframes packet-flow {
-  0% {
-    stroke-dashoffset: 240;
-    opacity: 0;
-  }
-  20% {
-    opacity: 1;
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    stroke-dashoffset: -240;
-    opacity: 0;
-  }
-}
-
-@keyframes emblem-pulse {
+@keyframes prism-levitate {
   0%,
   100% {
-    transform: scale(1);
-    opacity: 0.94;
+    transform: translateY(0px) rotateX(0deg) rotateY(0deg) scale(1);
   }
   50% {
-    transform: scale(1.06);
-    opacity: 1;
+    transform: translateY(-7px) rotateX(2.5deg) rotateY(-3deg) scale(1.015);
   }
 }
 
-@keyframes core-aura {
+@keyframes prism-aura {
   0%,
   100% {
-    transform: scale(0.96);
-    opacity: 0.75;
+    transform: scale(0.95);
+    opacity: 0.7;
   }
   50% {
-    transform: scale(1.06);
+    transform: scale(1.08);
     opacity: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .stream-orbit-outer,
-  .stream-orbit-mid,
-  .stream-packet,
-  .stream-core-emblem,
-  .stream-core-aura {
+  .hero-prism-img,
+  .hero-prism-aura {
     animation: none;
   }
 }
@@ -463,9 +395,9 @@ summary:focus-visible {
   .hero {
     padding: 2.75rem 0 4rem;
   }
-  .stream-core {
-    width: 240px;
-    height: 240px;
+  .hero-prism-stage {
+    width: 256px;
+    height: 256px;
   }
   .hero-ctas-centered {
     flex-direction: row;

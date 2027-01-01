@@ -59,98 +59,18 @@ const stripEmoji = (text: string) =>
     <!-- Resend-style Calm Centered Hero -->
     <section class="hero">
       <div class="container hero-centered">
-        <div class="hero-visual" aria-hidden="true">
-          <div class="stream-core">
-            <div class="stream-core-aura"></div>
-            <svg
-              class="stream-core-svg"
-              viewBox="0 0 240 240"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <defs>
-                <linearGradient id="railGrad" x1="0" y1="120" x2="240" y2="120" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#10b981" stop-opacity="0" />
-                  <stop offset="25%" stop-color="#10b981" stop-opacity="0.35" />
-                  <stop offset="50%" stop-color="#34d399" stop-opacity="0.7" />
-                  <stop offset="75%" stop-color="#10b981" stop-opacity="0.35" />
-                  <stop offset="100%" stop-color="#10b981" stop-opacity="0" />
-                </linearGradient>
-                <linearGradient id="arcEmerald" x1="40" y1="40" x2="200" y2="200" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#34d399" stop-opacity="0.9" />
-                  <stop offset="100%" stop-color="#10b981" stop-opacity="0.1" />
-                </linearGradient>
-                <linearGradient id="chevronGrad" x1="104" y1="98" x2="144" y2="142" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#6ee7b7" />
-                  <stop offset="100%" stop-color="#10b981" />
-                </linearGradient>
-              </defs>
-
-              <!-- Horizontal zero-disk passthrough rail -->
-              <line x1="8" y1="120" x2="232" y2="120" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
-              <line class="stream-packet" x1="8" y1="120" x2="232" y2="120" stroke="url(#railGrad)" stroke-width="2" stroke-linecap="round" />
-
-              <!-- Outer dotted orbital ring -->
-              <circle
-                class="stream-orbit-outer"
-                cx="120"
-                cy="120"
-                r="92"
-                stroke="rgba(255,255,255,0.12)"
-                stroke-width="1"
-                stroke-dasharray="2 8"
-              />
-
-              <!-- Middle segmented precision ring -->
-              <g class="stream-orbit-mid">
-                <circle
-                  cx="120"
-                  cy="120"
-                  r="72"
-                  stroke="rgba(255,255,255,0.09)"
-                  stroke-width="1"
-                />
-                <path
-                  d="M 120 48 A 72 72 0 0 1 192 120"
-                  stroke="url(#arcEmerald)"
-                  stroke-width="1.75"
-                  stroke-linecap="round"
-                />
-                <path
-                  d="M 120 192 A 72 72 0 0 1 48 120"
-                  stroke="rgba(255,255,255,0.28)"
-                  stroke-width="1.25"
-                  stroke-linecap="round"
-                />
-                <circle cx="192" cy="120" r="2.5" fill="#34d399" />
-              </g>
-
-              <!-- Inner matte-obsidian glass disc -->
-              <circle cx="120" cy="120" r="46" fill="#08090b" stroke="rgba(255,255,255,0.15)" stroke-width="1" />
-              <circle cx="120" cy="120" r="42" fill="none" stroke="rgba(16,185,129,0.18)" stroke-width="1" />
-
-              <!-- Animated DuStreamGo play-chevron core -->
-              <g class="stream-core-emblem">
-                <path
-                  d="M107 104L123 120L107 136"
-                  stroke="rgba(255,255,255,0.88)"
-                  stroke-width="3.25"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-                <path
-                  d="M121 104L137 120L121 136"
-                  stroke="url(#chevronGrad)"
-                  stroke-width="3.25"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </g>
-            </svg>
-            <div class="stream-core-tag">
-              <span class="status-dot"></span>
-              <span>HTTP 206 · 0-DISK</span>
-            </div>
+        <div class="hero-visual">
+          <div class="hero-prism-stage">
+            <div class="hero-prism-aura" aria-hidden="true"></div>
+            <img
+              src="/hero-prism.png"
+              alt="DuStreamGo Obsidian Play Prism"
+              width="280"
+              height="280"
+              class="hero-prism-img"
+              loading="eager"
+              decoding="async"
+            />
           </div>
         </div>
         <h1>{t.hero.h1}</h1>
