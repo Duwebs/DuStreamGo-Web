@@ -469,6 +469,80 @@ a {
   color: var(--text);
 }
 
+/* Language Switcher */
+.lang-bar {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.lang-title {
+  font-size: 0.8rem;
+  color: #71717a;
+  font-weight: 600;
+}
+
+.lang-pill {
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted);
+  font-size: 0.8rem;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.lang-pill:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.lang-pill.active {
+  color: #34d399;
+  border-color: rgba(16, 185, 129, 0.45);
+  background: var(--accent-soft);
+}
+
+.header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.lang-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--card);
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.lang-jump:hover {
+  color: var(--text);
+}
+
+/* RTL Support (Arabic) */
+[dir="rtl"] body {
+  text-align: right;
+}
+
+[dir="rtl"] .mock-url {
+  direction: ltr;
+  text-align: left;
+}
+
+[dir="rtl"] .faq-item summary {
+  text-align: right;
+}
+
 @media (min-width: 768px) {
   .nav-links {
     display: flex;

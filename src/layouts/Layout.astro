@@ -1,51 +1,54 @@
 ---
 import '../styles/global.css';
-import { FAQ_ITEMS } from '../data/faq';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { LOCALE_LIST, getLocaleMeta, type LocaleCode } from '../i18n/locales';
+import { getTranslations } from '../i18n';
 
 interface Props {
-  title?: string;
-  description?: string;
-  canonicalUrl?: string;
+  locale: LocaleCode;
 }
 
-const {
-  title = 'DuStreamGo — Telegram File to Direct Stream Link Bot (@DuStreamGoBot)',
-  description = 'Convert Telegram videos, audio, PDFs, and files into instant direct streaming links. Watch Telegram videos without downloading in Chrome, Safari, VLC, or MX Player.',
-  canonicalUrl = 'https://dustreamgo.vercel.app/',
-} = Astro.props;
+const { locale } = Astro.props;
+const meta = getLocaleMeta(locale);
+const t = getTranslations(locale);
 
-const ogImage = 'https://dustreamgo.vercel.app/favicon.svg';
+const SITE_ORIGIN = 'https://dustreamgo.vercel.app';
+const toAbsolute = (loc: LocaleCode) => `${SITE_ORIGIN}${getRelativeLocaleUrl(loc, '')}`;
+
+const canonicalUrl = toAbsolute(locale);
+const ogImage = `${SITE_ORIGIN}/og-image.png`;
 
 const softwareSchema = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: 'DuStreamGo — File to Stream',
   alternateName: '@DuStreamGoBot',
-  url: 'https://dustreamgo.vercel.app',
+  url: canonicalUrl,
+  inLanguage: locale,
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Web, Android, iOS, Windows, macOS',
-  description,
+  description: t.seo.description,
   offers: [
     {
       '@type': 'Offer',
-      name: 'Free Tier',
+      name: t.pricing.free.title,
       price: '0',
       priceCurrency: 'USD',
-      description: '150 MB max file size, 6-hour link expiry, 1 active concurrent stream slot.',
+      description: t.seo.freeOfferDesc,
     },
     {
       '@type': 'Offer',
-      name: 'Pro Monthly (250 Telegram Stars)',
+      name: `${t.pricing.pro.title} (250 Stars)`,
       price: '250',
       priceCurrency: 'XTR',
-      description: 'Unlimited links, up to 2048 MB per file, 7-day link expiry, 3 concurrent stream slots.',
+      description: t.seo.proOfferDesc,
     },
     {
       '@type': 'Offer',
-      name: 'Top-Up Pack (50 Telegram Stars)',
+      name: `${t.pricing.topup.title} (50 Stars)`,
       price: '50',
       priceCurrency: 'XTR',
-      description: 'Instant +15 stream credits without changing your billing cycle.',
+      description: t.seo.topupOfferDesc,
     },
   ],
 };
@@ -53,7 +56,8 @@ const softwareSchema = {
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: FAQ_ITEMS.map((item) => ({
+  inLanguage: locale,
+  mainEntity: t.faq.items.map((item) => ({
     '@type': 'Question',
     name: item.question,
     acceptedAnswer: {
@@ -65,26 +69,35 @@ const faqSchema = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale} dir={meta.dir}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <title>{t.seo.title}</title>
+    <meta name="description" content={t.seo.description} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
+    <!-- Reciprocal hreflang alternates across all 10 locales -->
+    {LOCALE_LIST.map((loc) => (
+      <link rel="alternate" hreflang={loc.code} href={toAbsolute(loc.code)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={`${SITE_ORIGIN}/`} />
+
     <!-- Open Graph -->
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={t.seo.title} />
+    <meta property="og:description" content={t.seo.description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={meta.ogLocale} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:title" content={t.seo.title} />
+    <meta name="twitter:description" content={t.seo.description} />
     <meta name="twitter:image" content={ogImage} />
 
     <!-- Fonts: Barlow Condensed + Inter -->

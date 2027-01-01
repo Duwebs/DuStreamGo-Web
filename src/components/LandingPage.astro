@@ -1,0 +1,279 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { LOCALE_LIST, type LocaleCode } from '../i18n/locales';
+import { getTranslations } from '../i18n';
+
+interface Props {
+  locale: LocaleCode;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+---
+
+<Layout locale={locale}>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href={getRelativeLocaleUrl(locale, '')} class="brand">
+        <span class="brand-mark" aria-hidden="true">▶</span>
+        <span class="font-display">DuStreamGo</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#how-it-works">{t.nav.howItWorks}</a>
+        <a href="#features">{t.nav.features}</a>
+        <a href="#pricing">{t.nav.pricing}</a>
+        <a href="#guide">{t.nav.guide}</a>
+        <a href="#faq">{t.nav.faq}</a>
+      </nav>
+      <div class="header-actions">
+        <a href="#languages" class="lang-jump" aria-label={t.nav.languageLabel}>
+          🌐 {locale.toUpperCase()}
+        </a>
+        <a
+          href="https://t.me/DuStreamGoBot"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary btn-sm"
+        >
+          {t.nav.cta}
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">{t.hero.badge}</span>
+          <h1>{t.hero.h1}</h1>
+          <p class="hero-sub">{t.hero.sub}</p>
+          <div class="hero-ctas">
+            <a
+              href="https://t.me/DuStreamGoBot"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              {t.hero.primaryCta}
+            </a>
+            <a href="#pricing" class="btn btn-secondary">{t.hero.secondaryCta}</a>
+          </div>
+          <p class="hero-meta">{t.hero.meta}</p>
+        </div>
+
+        <div class="phone-frame" aria-label="DuStreamGo 3-step bot preview">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="chat-header">
+              <strong>@DuStreamGoBot</strong>
+              <span style="color: #34d399;">{t.hero.mockStatus}</span>
+            </div>
+            <div class="chat-bubble user">
+              <strong>forwarded_lecture_1080p.mp4</strong>
+              <div style="color: #a1a1aa; font-size: 0.72rem;">{t.hero.mockFileMeta}</div>
+            </div>
+            <div class="chat-bubble">
+              <strong>{t.hero.mockReadyTitle}</strong>
+              <div style="color: #a1a1aa; font-size: 0.72rem;">{t.hero.mockReadyMeta}</div>
+              <span class="mock-url">https://dustreamgo.../s/Ab3Kp9xQ</span>
+              <div class="mock-actions">
+                <span class="mock-btn primary">{t.hero.mockStreamBtn}</span>
+                <span class="mock-btn">{t.hero.mockDownloadBtn}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>{t.howItWorks.heading}</h2>
+          <p>{t.howItWorks.sub}</p>
+        </div>
+        <div class="grid-3">
+          {t.howItWorks.steps.map((step, idx) => (
+            <article class="card">
+              <span class="step-num">{idx + 1}</span>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>{t.features.heading}</h2>
+          <p>{t.features.sub}</p>
+        </div>
+        <div class="grid-3">
+          {t.features.items.map((item) => (
+            <article class="card">
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing & Plans -->
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>{t.pricing.heading}</h2>
+          <p>{t.pricing.sub}</p>
+        </div>
+        <div class="grid-3">
+          <article class="card pricing-card">
+            <div>
+              <h3>{t.pricing.free.title}</h3>
+              <div class="price-tag">
+                {t.pricing.free.price} <span>{t.pricing.free.unit}</span>
+              </div>
+              <p>{t.pricing.free.desc}</p>
+              <ul class="feature-list">
+                {t.pricing.free.bullets.map((b) => (
+                  <li>{b}</li>
+                ))}
+              </ul>
+            </div>
+            <a
+              href="https://t.me/DuStreamGoBot"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+            >
+              {t.pricing.free.cta}
+            </a>
+          </article>
+
+          <article class="card pricing-card featured">
+            <div>
+              <span class="badge" style="margin-bottom: 0.6rem;">{t.pricing.pro.badge}</span>
+              <h3>{t.pricing.pro.title}</h3>
+              <div class="price-tag">
+                {t.pricing.pro.price} <span>{t.pricing.pro.unit}</span>
+              </div>
+              <p>{t.pricing.pro.desc}</p>
+              <ul class="feature-list">
+                {t.pricing.pro.bullets.map((b) => (
+                  <li>{b}</li>
+                ))}
+              </ul>
+            </div>
+            <a
+              href="https://t.me/DuStreamGoBot"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              {t.pricing.pro.cta}
+            </a>
+          </article>
+
+          <article class="card pricing-card">
+            <div>
+              <h3>{t.pricing.topup.title}</h3>
+              <div class="price-tag">
+                {t.pricing.topup.price} <span>{t.pricing.topup.unit}</span>
+              </div>
+              <p>{t.pricing.topup.desc}</p>
+              <ul class="feature-list">
+                {t.pricing.topup.bullets.map((b) => (
+                  <li>{b}</li>
+                ))}
+              </ul>
+            </div>
+            <a
+              href="https://t.me/DuStreamGoBot"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+            >
+              {t.pricing.topup.cta}
+            </a>
+          </article>
+        </div>
+        <p class="pricing-note">{t.pricing.note}</p>
+      </div>
+    </section>
+
+    <!-- Use Cases & Getting Started Guide -->
+    <section id="guide" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>{t.guide.heading}</h2>
+          <p>{t.guide.sub}</p>
+        </div>
+        <div class="grid-2">
+          {t.guide.cards.map((card) => (
+            <article class="card">
+              <h3>{card.title}</h3>
+              <p>{card.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>{t.faq.heading}</h2>
+          <p>{t.faq.sub}</p>
+        </div>
+        <div class="faq-list">
+          {t.faq.items.map((item) => (
+            <details class="faq-item">
+              <summary>{item.question}</summary>
+              <p>{item.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <strong>DuStreamGo</strong> — {t.footer.credit}
+        </div>
+        <div class="footer-links">
+          <a href="https://t.me/DuStreamGoBot" target="_blank" rel="noopener noreferrer">
+            @DuStreamGoBot
+          </a>
+          <a href="https://duhook.vercel.app" target="_blank" rel="noopener noreferrer">
+            duhook.vercel.app
+          </a>
+          <a href="mailto:duwebshq@gmail.com">duwebshq@gmail.com</a>
+        </div>
+      </div>
+
+      <nav id="languages" class="lang-bar" aria-label={t.footer.languagesTitle}>
+        <span class="lang-title">{t.footer.languagesTitle}:</span>
+        {LOCALE_LIST.map((loc) => (
+          <a
+            href={getRelativeLocaleUrl(loc.code, '')}
+            hreflang={loc.code}
+            class={`lang-pill ${loc.code === locale ? 'active' : ''}`}
+          >
+            {loc.label}
+          </a>
+        ))}
+      </nav>
+    </div>
+  </footer>
+</Layout>
