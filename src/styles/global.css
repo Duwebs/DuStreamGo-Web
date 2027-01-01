@@ -621,12 +621,64 @@ summary:focus-visible {
   font-size: 0.875rem;
 }
 
+.step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
 .step-index {
-  display: block;
+  display: inline-block;
   font-family: 'Geist Mono', ui-monospace, monospace;
   font-size: 0.74rem;
   color: var(--text-muted);
-  margin-bottom: 0.75rem;
+}
+
+.step-graphic {
+  width: 64px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.bento-visual {
+  margin-bottom: 0.9rem;
+}
+
+.bento-scrub {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 6px;
+  background: #050505;
+  border: 1px solid var(--border);
+}
+
+.bento-bars {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 6px;
+}
+
+.bento-bars span {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.bento-url-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: 6px;
+  background: #050505;
+  border: 1px solid var(--border);
 }
 
 /* Pricing */
@@ -684,25 +736,42 @@ summary:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
-.star-icon {
-  color: #f59e0b;
+.star-3d {
   flex-shrink: 0;
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 2px 6px rgba(245, 158, 11, 0.28));
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.star-icon.star-muted {
-  color: var(--text-muted);
+.star-3d.star-muted {
+  filter: none;
 }
 
-.pricing-card:hover .star-icon {
-  transform: scale(1.12) rotate(8deg);
+.star-animated {
+  animation: starFloat 3.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.pricing-card:hover .star-3d {
+  transform: scale(1.14) rotate(10deg);
+}
+
+@keyframes starFloat {
+  0%, 100% {
+    transform: perspective(120px) rotateY(0deg) translateY(0px);
+  }
+  50% {
+    transform: perspective(120px) rotateY(18deg) translateY(-1.5px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .star-icon {
+  .star-animated {
+    animation: none;
+  }
+  .star-3d {
     transition: none;
   }
-  .pricing-card:hover .star-icon {
+  .pricing-card:hover .star-3d {
     transform: none;
   }
 }
