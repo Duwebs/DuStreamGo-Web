@@ -249,7 +249,11 @@ summary:focus-visible {
 
 /* Resend-style Monochrome Editorial Hero */
 .hero {
-  padding: 2rem 0 4.5rem;
+  min-height: calc(100svh - 60px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem 0 5rem;
   background: radial-gradient(ellipse 75% 45% at 50% 0%, rgba(255, 255, 255, 0.025), transparent 72%);
 }
 
